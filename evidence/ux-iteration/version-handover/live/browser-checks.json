@@ -1,0 +1,23 @@
+{
+  "mode": "live",
+  "scope": "full browser rehearsal",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": true,
+  "checks": [
+    "Operator signed in, opened Register document, chose the file, confirmed v1, copied the fingerprint and downloaded the receipt in Chrome",
+    "Separate auditor session hid registration and verified the original using the separately copied fingerprint; one changed byte was refused",
+    "After reopening the operator dialog and selecting v1, its original file, receipt and fingerprint were unchanged after v2",
+    "Operator registered v2 from the screen; the auditor still verified v1 with the original fingerprint",
+    "The v2 fingerprint combined with the old v1 file was refused",
+    "Auditor write and anonymous export denied",
+    "Proof failures do not produce a positive result",
+    "CLI verified the browser's reference directly through RPC",
+    "390 px workspace fits and focuses its verdict",
+    "New app process retained the same authenticated v1 reference"
+  ],
+  "browserErrors": [],
+  "startedAt": "2026-11-27T11:09:46.409350+00:00",
+  "node": "v24.13.1",
+  "browser": "158.0.8127.37",
+  "videoSha256": "0fc36b1469f61fb6bc132b8c1e16810d62d92949df4efdd8fdf2ba241d58cbc6"
+}

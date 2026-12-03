@@ -1,0 +1,22 @@
+{
+  "isolatedAddress": "http://127.0.0.1:4181/",
+  "build": "1e57aadc7fb998557e8a382c47912f838fdaae77723aae88a99e388f8a7ac3a5",
+  "environment": "live",
+  "windowsLauncher": true,
+  "ranFromDifferentWorkingDirectory": true,
+  "defaultBrowserLaunchReported": true,
+  "sameProcessReused": true,
+  "conflictExit": 1,
+  "conflictRejectedWithoutBrowser": true,
+  "originalProcessStillActive": true,
+  "firstInstallNodePythonDockerAlreadyInstalled": true,
+  "fullStackRestart": "blocked; not attempted",
+  "installedProduct": {
+    "browserLaunchReported": true,
+    "address": "http://127.0.0.1:4174/",
+    "windowsLauncher": true,
+    "build": "1e57aadc7fb998557e8a382c47912f838fdaae77723aae88a99e388f8a7ac3a5",
+    "status": 200,
+    "sameProcess": true
+  }
+}

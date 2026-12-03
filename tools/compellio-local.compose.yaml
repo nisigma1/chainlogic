@@ -1,0 +1,26 @@
+name: chainlogic-local-registry
+services:
+  ethereum:
+    image: ghcr.io/foundry-rs/foundry@sha256:043752653d5be351c71709091b3db97c4421c907eb40ea294195e7f532aadf46
+    entrypoint: ["anvil"]
+    command: ["--host", "0.0.0.0", "--chain-id", "31337", "--no-cors", "--silent", "--state", "/state/anvil.json", "--state-interval", "1"]
+    user: root
+    stop_grace_period: 30s
+    ports: ["127.0.0.1:${CHAINLOGIC_RPC_PORT:-18545}:8545"]
+    volumes: ["chain-state:/state"]
+  registry:
+    image: chainlogic-local/compellio-registry:v0.0.7-address-fix
+    pull_policy: never
+    depends_on: [ethereum]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      AllowedHosts: "127.0.0.1"
+      DCAP__BlockchainId: "31337"
+      DCAP__BlockchainUrl: "http://ethereum:8545/"
+      DCAP__PrivateKey: "${CHAINLOGIC_LOCAL_ONLY_SIGNER:?Use the local Registry launcher}"
+      DCAP__UriPrefix: "http://127.0.0.1:${CHAINLOGIC_REGISTRY_PORT:-16060}/"
+    ports: ["127.0.0.1:${CHAINLOGIC_REGISTRY_PORT:-16060}:8080"]
+    volumes: ["registry-data:/data"]
+volumes:
+  chain-state:
+  registry-data:

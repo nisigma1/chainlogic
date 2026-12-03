@@ -1,0 +1,9 @@
+{
+  "port": 4174,
+  "mode": "live",
+  "build": "1e57aadc7fb998557e8a382c47912f838fdaae77723aae88a99e388f8a7ac3a5",
+  "firstStartFromCleanExtraction": true,
+  "sameListenerReused": true,
+  "otherCandidateConflictRejected": true,
+  "fullRegistryAnvilRestart": "blocked_by_previous_automatic_check"
+}

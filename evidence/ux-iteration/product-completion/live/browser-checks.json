@@ -1,0 +1,27 @@
+{
+  "mode": "live",
+  "scope": "full browser rehearsal",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": true,
+  "checks": [
+    "Operator signed in, opened Register document, chose the file, confirmed v1, copied the fingerprint and downloaded the receipt in Chrome",
+    "Separate auditor session hid registration and verified the original using the separately copied fingerprint; one changed byte was refused",
+    "After reopening the operator dialog and selecting v1, its original file, receipt and fingerprint were unchanged after v2",
+    "Operator registered v2 from the screen; the auditor still verified v1 with the original fingerprint",
+    "No code was populated from the receipt. A missing or wrong code, a substituted v2 receipt and invalid JSON did not show a verdict. Changing the file cleared the verdict.",
+    "Auditor write and anonymous export denied",
+    "Proof failures report unavailability. The retry succeeds after the service returns.",
+    "CLI verified the browser's reference directly through RPC",
+    "Auditor workspace fits at 390 and 320 px and focuses its verdict; operator delivery fits at 320 px",
+    "Operator can return from history, search and distinguish identical titles and filenames, recover after a list request failure, and use the list at 320 px",
+    "The operator registered PDF, PNG, JPG, JPEG, TXT, CSV and JSON from the interface",
+    "New app process retained the same authenticated v1 reference"
+  ],
+  "browserErrors": [],
+  "startedAt": "2026-11-27T17:31:44.671037+00:00",
+  "node": "v24.13.1",
+  "documentFormat": "pdf",
+  "browser": "158.0.8127.37",
+  "logoSha256": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6",
+  "videoSha256": "84b2dcfdfe465e596d0c8bd99d066dbefcdc55cf2d85d1338c59550e8d00fe44"
+}

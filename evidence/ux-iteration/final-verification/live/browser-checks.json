@@ -1,0 +1,21 @@
+{
+  "mode": "live",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": true,
+  "checks": [
+    "Operator API confirmed and exported synthetic v1 before v2",
+    "Original matched v1; one changed byte with the same name did not",
+    "The same v1 export verified after v2",
+    "The v2 fingerprint combined with the old v1 file was refused",
+    "Auditor write and anonymous export denied",
+    "Proof failures do not produce a positive result",
+    "CLI verified the browser's reference directly through RPC",
+    "390 px workspace fits and focuses its verdict",
+    "New app process retained the same authenticated v1 reference"
+  ],
+  "browserErrors": [],
+  "startedAt": "2026-11-27T00:33:16.978125+00:00",
+  "node": "v24.13.1",
+  "browser": "158.0.8127.37",
+  "videoSha256": "3f520af1765784622c1c3784a346b847b8595ec7c06ff110293fcca29f8c4989"
+}

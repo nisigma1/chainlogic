@@ -1,0 +1,56 @@
+{
+  "mode": "live",
+  "scope": "browser registration and handover",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": true,
+  "checks": [
+    "Operator signed in, opened Register document, chose the file, confirmed v1, copied the fingerprint and downloaded the receipt in Chrome",
+    "Separate auditor session hid registration and verified the original using the separately copied fingerprint; one changed byte was refused",
+    "Operator views switch with the keyboard. The auditor has only verification, and the keyboard can select another file without retaining the old verdict.",
+    "After reopening the operator dialog and selecting v1, its original file, receipt and fingerprint were unchanged after v2",
+    "Operator registered v2 from the screen; the auditor still verified v1 with the original fingerprint"
+  ],
+  "browserErrors": [],
+  "sceneSeconds": [
+    {
+      "step": "Register and hand over v1",
+      "seconds": 10.5
+    },
+    {
+      "step": "Verify the received report",
+      "seconds": 22.0
+    },
+    {
+      "step": "Change one byte under the same filename",
+      "seconds": 1.71
+    },
+    {
+      "step": "Register v2 from the same screen",
+      "seconds": 6.08
+    },
+    {
+      "step": "Retrieve the original handover",
+      "seconds": 10.07
+    },
+    {
+      "step": "Verify v1 after registering v2",
+      "seconds": 1.06
+    }
+  ],
+  "startedAt": "2026-11-29T20:31:59.855374+00:00",
+  "node": "v24.13.1",
+  "origin": "http://127.0.0.1:4174",
+  "documentFormat": "pdf",
+  "browser": "158.0.8127.37",
+  "applicationBuild": "62f95d537b499d67ad5af300d61f37a79c35f536c2e9168115cbaf3c4735b2ea",
+  "logoSha256": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6",
+  "verdictRetainedWhileChoosing": false,
+  "nextDraftFromStaleList": "Versioni për regjistrim: v2",
+  "sourceIdentity": {
+    "candidate": "0.3.1-local.1+d397b4a6b80a4c42",
+    "sourceFingerprint": "d397b4a6b80a4c425633c7710317345093b71c35dd9802c67704502301aa3841",
+    "applicationBuild": "62f95d537b499d67ad5af300d61f37a79c35f536c2e9168115cbaf3c4735b2ea",
+    "verifiedSourceFiles": 88,
+    "modifiedOnlyTestHarness": true
+  }
+}

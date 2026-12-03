@@ -1,0 +1,55 @@
+{
+  "test": "Stopped both Compose services; TCP 16060/18545 closed; restarted with preserved local volumes. Read-only verification of receipts from registry-smoke.json.",
+  "commands": [
+    "py tools/start-local-registry.py --stop",
+    "TCP connect refused for both loopback ports",
+    "py tools/start-local-registry.py",
+    "RegistryClient.read + verifyDigest for the two original receipts, and eth_getBlockByNumber for original block hash"
+  ],
+  "beforeBlock": "0xa5609f699fd9012c4590b589abc0f3ba65f8220d5fe554534b2c9a9982905dc6",
+  "after": [
+    {
+      "version": 1,
+      "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "receiptDigest": "9f3b80414e018e59e2368e087c0023aa4de8663fc9fb38cdefad0f3bf7bf114b",
+      "checksum": "0x443b6a4808d9d9ba0c5cac2201d07c5d46cb9e00035e6071c25df80b075232a4",
+      "outcome": {
+        "status": "verified",
+        "code": "file_matches_pinned_version",
+        "scope": "registered-byte-integrity-only",
+        "proof": {
+          "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "chainId": "31337",
+          "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "version": 1,
+          "contractVersion": 0,
+          "checksum": "0x443b6a4808d9d9ba0c5cac2201d07c5d46cb9e00035e6071c25df80b075232a4",
+          "blockNumber": "6",
+          "blockHash": "0x406c8e4574c8a77faf530dc5659426c17442609a95b2f46b51c917edbd57f943"
+        }
+      }
+    },
+    {
+      "version": 2,
+      "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "receiptDigest": "5eec0f79876b569e3a75c494ddf31c525af97d35b656d21c883d417b74d8c5bb",
+      "checksum": "0x6f0318fd57d7cb844b2d33b98600f21f3002211e6fa6233b2ac9cbfceac91ded",
+      "outcome": {
+        "status": "verified",
+        "code": "file_matches_pinned_version",
+        "scope": "registered-byte-integrity-only",
+        "proof": {
+          "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "chainId": "31337",
+          "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "version": 2,
+          "contractVersion": 1,
+          "checksum": "0x6f0318fd57d7cb844b2d33b98600f21f3002211e6fa6233b2ac9cbfceac91ded",
+          "blockNumber": "6",
+          "blockHash": "0x406c8e4574c8a77faf530dc5659426c17442609a95b2f46b51c917edbd57f943"
+        }
+      }
+    }
+  ],
+  "matchedOriginalBlockHash": "0xa5609f699fd9012c4590b589abc0f3ba65f8220d5fe554534b2c9a9982905dc6"
+}

@@ -1,0 +1,12 @@
+{
+  "sourceFingerprint": "088ed06a5a14180f47404cce16d4a7d3044462308618ffa5fbd73bc5c98fd3f6",
+  "testStartedAt": "2026-11-29T19:31:12.259407+00:00",
+  "result": "v1 unresolved in isolated application after submission",
+  "documentIdPrefix": "030edeab",
+  "observedChain": {
+    "block": "11",
+    "timestamp": "2026-11-29T19:31:39.000Z",
+    "matchedRegistryManifest": true
+  },
+  "confirmedRootCause": null
+}

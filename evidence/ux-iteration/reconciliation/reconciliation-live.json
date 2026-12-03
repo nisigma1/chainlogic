@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "registry": "patched Compellio Registry v0.0.7",
+  "chainId": 31337,
+  "recovery": "PUT reply dropped after HTTP 201",
+  "unavailableProofKeptBlocked": true,
+  "recoveryWrites": 0,
+  "acceptedWrites": 3,
+  "finalVersion": 3,
+  "originalV1StillVerified": true,
+  "registryPort": 56060,
+  "rpcPort": 58545,
+  "faultInjection": "loopback proxy",
+  "date": "2026-11-27T23:49:46.827Z",
+  "sourceFingerprint": "cd887b63262cee76ec54078fe05b1e95369ee9fd7110d3521987dc9ad1d484e4"
+}

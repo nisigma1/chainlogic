@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26",
+  "platform": "Windows 11 Home x64, WSL 2.6.3 Docker Desktop per-user",
+  "dockerDesktop": "4.100.1 (247138)",
+  "engine": "29.9.3",
+  "compose": "5.7.1",
+  "foundry": "anvil Version: 1.5.1-stable\nCommit SHA: b0a9dd9ceda36f63e2326ce530c10e6916f4b8a2\nBuild Timestamp: 2025-12-22T11:38:43.066151681Z (1766403523)\nBuild Profile: maxperf",
+  "stockRegistry": "ghcr.io/compellio/dcap-web@sha256:2ee35cf70ae2cfcec7a6b9350a32689fd66bcdacd194795902160be63cb78417",
+  "stockRevision": "dc69ca8c039cb1aa25df2ff994fb4dd8e96e0883",
+  "correctedRegistryImageId": "sha256:c4058c5e3c56b9c576918b1636da6b9beacabf90bf885bb3bab51710ec089e4a",
+  "localRecipeSha256": "87b66f8179fc492bb81d2342a659f4f7edd4ceac1f12c04091db8c1be162527b",
+  "evmImageId": "sha256:043752653d5be351c71709091b3db97c4421c907eb40ea294195e7f532aadf46",
+  "source": "https://github.com/compellio/DCAP.Web/tree/dc69ca8c039cb1aa25df2ff994fb4dd8e96e0883",
+  "publicTestnet": "unexecuted"
+}

@@ -1,0 +1,11 @@
+{
+  "scope": "registration-only regression sensitivity",
+  "variant": "separate archive extraction with operator button hidden by CSS",
+  "mode": "isolated simulator",
+  "command": "uv run tools/browser-check.py --registration-only",
+  "exitCode": 1,
+  "expectedFailureObserved": true,
+  "failedAt": "waiting for get_by_role(\"button\", name=\"Regjistro dokument\")",
+  "registrationChecksCompleted": 0,
+  "seconds": 33.63
+}

@@ -1,0 +1,16 @@
+{
+  "mode": "live",
+  "scope": "browser registration and handover",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": true,
+  "checks": [
+    "Operator signed in, opened Register document, chose the file, confirmed v1, copied the fingerprint and downloaded the receipt in Chrome",
+    "Separate auditor session hid registration and verified the original using the separately copied fingerprint; one changed byte was refused",
+    "Operator registered v2 from the screen; the auditor still verified v1 with the original fingerprint"
+  ],
+  "browserErrors": [],
+  "startedAt": "2026-11-27T00:52:28.164368+00:00",
+  "node": "v24.13.1",
+  "browser": "158.0.8127.37",
+  "videoSha256": "f95f533ff77cdd70b3a58e2e8e8d84d4e231bb62d32768862c028f103d77f53b"
+}

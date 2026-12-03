@@ -1,0 +1,574 @@
+TAP version 13
+# (node:15576) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: service: original verified, mutation mismatch, proof failure unavailable
+ok 1 - service: original verified, mutation mismatch, proof failure unavailable
+  ---
+  duration_ms: 2245.9591
+  type: 'test'
+  ...
+# Subtest: service: pin v1, add v2, v2 cannot verify with v1 receipt
+ok 2 - service: pin v1, add v2, v2 cannot verify with v1 receipt
+  ---
+  duration_ms: 1361.7099
+  type: 'test'
+  ...
+# Subtest: service: durable receipts, proofs and idempotency survive restart
+ok 3 - service: durable receipts, proofs and idempotency survive restart
+  ---
+  duration_ms: 1305.5361
+  type: 'test'
+  ...
+# Subtest: application checks an imported receipt against the issued version even when another TAR has the same anchored manifest
+ok 4 - application checks an imported receipt against the issued version even when another TAR has the same anchored manifest
+  ---
+  duration_ms: 1785.3121
+  type: 'test'
+  ...
+# Subtest: an abrupt exit releases ownership while preserving an unresolved write and the previous receipt
+ok 5 - an abrupt exit releases ownership while preserving an unresolved write and the previous receipt
+  ---
+  duration_ms: 6130.0574
+  type: 'test'
+  ...
+# Subtest: an existing legacy process marker is preserved
+ok 6 - an existing legacy process marker is preserved
+  ---
+  duration_ms: 1340.4278
+  type: 'test'
+  ...
+# Subtest: service: concurrent same-key request registers once
+ok 7 - service: concurrent same-key request registers once
+  ---
+  duration_ms: 2234.041
+  type: 'test'
+  ...
+# Subtest: service: same idempotency key with changed bytes rejected
+ok 8 - service: same idempotency key with changed bytes rejected
+  ---
+  duration_ms: 3144.3409
+  type: 'test'
+  ...
+# Subtest: service: stale concurrent version update rejected
+ok 9 - service: stale concurrent version update rejected
+  ---
+  duration_ms: 2373.4064
+  type: 'test'
+  ...
+# Subtest: service: auditor cannot write; outsider cannot inspect or verify
+ok 10 - service: auditor cannot write; outsider cannot inspect or verify
+  ---
+  duration_ms: 1194.1952
+  type: 'test'
+  ...
+# Subtest: service: uncertain result blocks further writes across restart
+ok 11 - service: uncertain result blocks further writes across restart
+  ---
+  duration_ms: 613.2793
+  type: 'test'
+  ...
+# Subtest: service: pending reservation recovered as uncertain, not replayed
+ok 12 - service: pending reservation recovered as uncertain, not replayed
+  ---
+  duration_ms: 1235.707
+  type: 'test'
+  ...
+# Subtest: store: simultaneous process and environment mixing are rejected
+ok 13 - store: simultaneous process and environment mixing are rejected
+  ---
+  duration_ms: 1273.3902
+  type: 'test'
+  ...
+# Subtest: store: confirmed versions cannot be edited or deleted through SQL
+ok 14 - store: confirmed versions cannot be edited or deleted through SQL
+  ---
+  duration_ms: 1253.1259
+  type: 'test'
+  ...
+# Subtest: a damaged stored file is refused without discarding the retained receipt
+ok 15 - a damaged stored file is refused without discarding the retained receipt
+  ---
+  duration_ms: 5107.2012
+  type: 'test'
+  ...
+# Subtest: exports: missing mode, corrupt fingerprint, demo/live confusion rejected
+ok 16 - exports: missing mode, corrupt fingerprint, demo/live confusion rejected
+  ---
+  duration_ms: 581.5113
+  type: 'test'
+  ...
+# Subtest: file validation rejects x.exe: unsupported_file_type
+ok 17 - file validation rejects x.exe: unsupported_file_type
+  ---
+  duration_ms: 1.0457
+  type: 'test'
+  ...
+# Subtest: file validation rejects ../x.txt: invalid_filename
+ok 18 - file validation rejects ../x.txt: invalid_filename
+  ---
+  duration_ms: 0.3505
+  type: 'test'
+  ...
+# Subtest: file validation rejects x.pdf: file_format_mismatch
+ok 19 - file validation rejects x.pdf: file_format_mismatch
+  ---
+  duration_ms: 0.3386
+  type: 'test'
+  ...
+# Subtest: file validation rejects x.png: file_format_mismatch
+ok 20 - file validation rejects x.png: file_format_mismatch
+  ---
+  duration_ms: 0.3468
+  type: 'test'
+  ...
+# Subtest: file validation rejects x.txt: file_format_mismatch
+ok 21 - file validation rejects x.txt: file_format_mismatch
+  ---
+  duration_ms: 0.9959
+  type: 'test'
+  ...
+# Subtest: file validation rejects x.txt: invalid_file_size
+ok 22 - file validation rejects x.txt: invalid_file_size
+  ---
+  duration_ms: 0.4384
+  type: 'test'
+  ...
+# Subtest: HTTP: authentication, session cookie, logout, CSRF and origin protections
+ok 23 - HTTP: authentication, session cookie, logout, CSRF and origin protections
+  ---
+  duration_ms: 1027.6575
+  type: 'test'
+  ...
+# Subtest: HTTP: complete registration/export/verify flow with role enforcement
+ok 24 - HTTP: complete registration/export/verify flow with role enforcement
+  ---
+  duration_ms: 1123.8472
+  type: 'test'
+  ...
+# Subtest: HTTP: direct file and receipt downloads do not bypass project access
+ok 25 - HTTP: direct file and receipt downloads do not bypass project access
+  ---
+  duration_ms: 1381.0497
+  type: 'test'
+  ...
+# Subtest: HTTP: two independently assigned organizations cannot read, verify or append to each other’s project
+ok 26 - HTTP: two independently assigned organizations cannot read, verify or append to each other’s project
+  ---
+  duration_ms: 2932.2539
+  type: 'test'
+  ...
+# Subtest: upload bounds and Windows filenames are enforced; text downloads remain attachments
+ok 27 - upload bounds and Windows filenames are enforced; text downloads remain attachments
+  ---
+  duration_ms: 2507.4633
+  type: 'test'
+  ...
+# Subtest: HTTP: session expiry and duplicate cookies fail closed
+ok 28 - HTTP: session expiry and duplicate cookies fail closed
+  ---
+  duration_ms: 751.3782
+  type: 'test'
+  ...
+# Subtest: HTTP: metadata/static leakage and host rebinding rejected
+ok 29 - HTTP: metadata/static leakage and host rebinding rejected
+  ---
+  duration_ms: 523.4853
+  type: 'test'
+  ...
+# Subtest: HTTP: security headers and safe attachment disposition present
+ok 30 - HTTP: security headers and safe attachment disposition present
+  ---
+  duration_ms: 540.8261
+  type: 'test'
+  ...
+# Subtest: HTTP: incorrect password and login throttling do not create sessions
+ok 31 - HTTP: incorrect password and login throttling do not create sessions
+  ---
+  duration_ms: 2407.0433
+  type: 'test'
+  ...
+# Subtest: verification-only reference resolves the authorized original by retained pin
+ok 32 - verification-only reference resolves the authorized original by retained pin
+  ---
+  duration_ms: 889.5059
+  type: 'test'
+  ...
+# Subtest: Receipt preview requires the separate pin and project membership before exposing version details
+ok 33 - Receipt preview requires the separate pin and project membership before exposing version details
+  ---
+  duration_ms: 1084.9306
+  type: 'test'
+  ...
+# Subtest: Document verification requires the separate code before accepting the file
+ok 34 - Document verification requires the separate code before accepting the file
+  ---
+  duration_ms: 876.471
+  type: 'test'
+  ...
+# (node:24352) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: HTTP adapter stub: create, pin, update and verify old version
+ok 35 - HTTP adapter stub: create, pin, update and verify old version
+  ---
+  duration_ms: 3479.3849
+  type: 'test'
+  ...
+# Subtest: pinned Registry and EVM reads overlap while both remain required
+ok 36 - pinned Registry and EVM reads overlap while both remain required
+  ---
+  duration_ms: 1388.666
+  type: 'test'
+  ...
+# Subtest: Operator rechecks a retained reference read-only, with exact project and revision
+ok 37 - Operator rechecks a retained reference read-only, with exact project and revision
+  ---
+  duration_ms: 1771.7713
+  type: 'test'
+  ...
+# Subtest: A lost Registry reply leaves v1 unresolved without a TAR, while v2 can reuse the v1 TAR
+ok 38 - A lost Registry reply leaves v1 unresolved without a TAR, while v2 can reuse the v1 TAR
+  ---
+  duration_ms: 1726.9798
+  type: 'test'
+  ...
+# Subtest: HTTP adapter stub: preflight rejects wrong network before reserving; same key can retry on correct network
+ok 39 - HTTP adapter stub: preflight rejects wrong network before reserving; same key can retry on correct network
+  ---
+  duration_ms: 566.8208
+  type: 'test'
+  ...
+# Subtest: Registry outage before the first write leaves no reservation and the same request can retry
+ok 40 - Registry outage before the first write leaves no reservation and the same request can retry
+  ---
+  duration_ms: 710.1924
+  type: 'test'
+  ...
+# Subtest: HTTP adapter stub: healthy RPC cannot hide a pinned Registry response that is unavailable
+ok 41 - HTTP adapter stub: healthy RPC cannot hide a pinned Registry response that is unavailable
+  ---
+  duration_ms: 4085.0836
+  type: 'test'
+  ...
+# Subtest: HTTP adapter stub: healthy RPC cannot hide a pinned Registry response that is incomplete
+ok 42 - HTTP adapter stub: healthy RPC cannot hide a pinned Registry response that is incomplete
+  ---
+  duration_ms: 1024.3018
+  type: 'test'
+  ...
+# Subtest: HTTP adapter stub: uncertain proof retains candidate internally, exports nothing
+ok 43 - HTTP adapter stub: uncertain proof retains candidate internally, exports nothing
+  ---
+  duration_ms: 589.2526
+  type: 'test'
+  ...
+# Subtest: CLI consumes exported live envelope independently of application server
+ok 44 - CLI consumes exported live envelope independently of application server
+  ---
+  duration_ms: 16599.2564
+  type: 'test'
+  ...
+# Subtest: CLI rejects a simulator envelope before attempting any RPC request
+ok 45 - CLI rejects a simulator envelope before attempting any RPC request
+  ---
+  duration_ms: 1055.5543
+  type: 'test'
+  ...
+# Subtest: Live backend rejects unsupported chain at configuration time
+ok 46 - Live backend rejects unsupported chain at configuration time
+  ---
+  duration_ms: 3.9127
+  type: 'test'
+  ...
+# Subtest: Read-only reconciliation confirms a known candidate without another write
+ok 47 - Read-only reconciliation confirms a known candidate without another write
+  ---
+  duration_ms: 1097.5488
+  type: 'test'
+  ...
+# Subtest: Configured endpoints reject credentials, redirects in query and non-loopback cleartext
+ok 48 - Configured endpoints reject credentials, redirects in query and non-loopback cleartext
+  ---
+  duration_ms: 13.4645
+  type: 'test'
+  ...
+# Subtest: HTTP helper sets redirect:error and hides error bodies
+ok 49 - HTTP helper sets redirect:error and hides error bodies
+  ---
+  duration_ms: 503.9158
+  type: 'test'
+  ...
+# Subtest: HTTP helper bounds declared and streamed response sizes
+ok 50 - HTTP helper bounds declared and streamed response sizes
+  ---
+  duration_ms: 98.3184
+  type: 'test'
+  ...
+# Subtest: HTTP helper rejects duplicate keys, invalid UTF-8 and malformed JSON
+ok 51 - HTTP helper rejects duplicate keys, invalid UTF-8 and malformed JSON
+  ---
+  duration_ms: 68.1476
+  type: 'test'
+  ...
+# Subtest: T8: deadline covers stalled fetch
+ok 52 - T8: deadline covers stalled fetch
+  ---
+  duration_ms: 263.4071
+  type: 'test'
+  ...
+# Subtest: T8: deadline covers stalled response body, not only headers
+ok 53 - T8: deadline covers stalled response body, not only headers
+  ---
+  duration_ms: 56.8323
+  type: 'test'
+  ...
+# Subtest: Registry GET pins :version and rejects a latest-version response (HTTP fixture)
+ok 54 - Registry GET pins :version and rejects a latest-version response (HTTP fixture)
+  ---
+  duration_ms: 92.0494
+  type: 'test'
+  ...
+# Subtest: Registry rejects a valid-shaped response for another TAR (HTTP fixture)
+ok 55 - Registry rejects a valid-shaped response for another TAR (HTTP fixture)
+  ---
+  duration_ms: 34.7899
+  type: 'test'
+  ...
+# Subtest: Registry create serializes operations and sends only the manifest (HTTP fixture)
+ok 56 - Registry create serializes operations and sends only the manifest (HTTP fixture)
+  ---
+  duration_ms: 69.4484
+  type: 'test'
+  ...
+# Subtest: Registry takes a manifest snapshot before asynchronous execution (HTTP fixture)
+ok 57 - Registry takes a manifest snapshot before asynchronous execution (HTTP fixture)
+  ---
+  duration_ms: 90.9145
+  type: 'test'
+  ...
+# Subtest: A Registry write can complete after the ordinary read deadline without being retried
+ok 58 - A Registry write can complete after the ordinary read deadline without being retried
+  ---
+  duration_ms: 7.6429
+  type: 'test'
+  ...
+# Subtest: T9: lost write response blocks later writes and is never retried (HTTP fixture)
+ok 59 - T9: lost write response blocks later writes and is never retried (HTTP fixture)
+  ---
+  duration_ms: 1.8515
+  type: 'test'
+  ...
+# Subtest: Pending TAR (empty id) is not success and blocks new writes (HTTP fixture)
+ok 60 - Pending TAR (empty id) is not success and blocks new writes (HTTP fixture)
+  ---
+  duration_ms: 2.7251
+  type: 'test'
+  ...
+# Subtest: Corrupt create response cannot become a usable receipt (HTTP fixture)
+ok 61 - Corrupt create response cannot become a usable receipt (HTTP fixture)
+  ---
+  duration_ms: 16.3139
+  type: 'test'
+  ...
+# Subtest: RPC adapter fixes chain, version and block rather than following latest (RPC fixture)
+ok 62 - RPC adapter fixes chain, version and block rather than following latest (RPC fixture)
+  ---
+  duration_ms: 42.4893
+  type: 'test'
+  ...
+# Subtest: T6: RPC wrong network refuses proof before contract reads
+ok 63 - T6: RPC wrong network refuses proof before contract reads
+  ---
+  duration_ms: 28.8807
+  type: 'test'
+  ...
+# Subtest: RPC refuses empty contract or unavailable version
+ok 64 - RPC refuses empty contract or unavailable version
+  ---
+  duration_ms: 133.5474
+  type: 'test'
+  ...
+# Subtest: RPC catches a block reorganization during verification (RPC fixture)
+ok 65 - RPC catches a block reorganization during verification (RPC fixture)
+  ---
+  duration_ms: 7.8213
+  type: 'test'
+  ...
+# Subtest: RPC rejects mismatched response IDs and explicit JSON-RPC errors
+ok 66 - RPC rejects mismatched response IDs and explicit JSON-RPC errors
+  ---
+  duration_ms: 4.1559
+  type: 'test'
+  ...
+# Subtest: RPC rejects malformed checksum data and incorrect block height
+ok 67 - RPC rejects malformed checksum data and incorrect block height
+  ---
+  duration_ms: 4.2227
+  type: 'test'
+  ...
+# Subtest: Regression: Registry must receive canonical bytes, not arbitrary JSON.stringify order
+ok 68 - Regression: Registry must receive canonical bytes, not arbitrary JSON.stringify order
+  ---
+  duration_ms: 1.5292
+  type: 'test'
+  ...
+# Subtest: Regression: exact TAR wire identifier is used when it contains 0x
+ok 69 - Regression: exact TAR wire identifier is used when it contains 0x
+  ---
+  duration_ms: 1.4149
+  type: 'test'
+  ...
+# Subtest: Regression: contract index equal to totalVersions does not exist (zero-based)
+ok 70 - Regression: contract index equal to totalVersions does not exist (zero-based)
+  ---
+  duration_ms: 1.8452
+  type: 'test'
+  ...
+# (node:17840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: successful operator and auditor role switches do not exhaust the failed-login budget
+ok 71 - successful operator and auditor role switches do not exhaust the failed-login budget
+  ---
+  duration_ms: 8101.3264
+  type: 'test'
+  ...
+# Subtest: write-enabled application configuration rejects a remote Registry or RPC before network I/O
+ok 72 - write-enabled application configuration rejects a remote Registry or RPC before network I/O
+  ---
+  duration_ms: 6.5096
+  type: 'test'
+  ...
+# Subtest: T9: double click with the same key resolves to one write and one receipt (fixtures)
+ok 73 - T9: double click with the same key resolves to one write and one receipt (fixtures)
+  ---
+  duration_ms: 394.8483
+  type: 'test'
+  ...
+# Subtest: T9: same idempotency key with changed content is refused before another write
+ok 74 - T9: same idempotency key with changed content is refused before another write
+  ---
+  duration_ms: 9.1546
+  type: 'test'
+  ...
+# Subtest: T9: changing the request key cannot register the same document again as v1
+ok 75 - T9: changing the request key cannot register the same document again as v1
+  ---
+  duration_ms: 20.8172
+  type: 'test'
+  ...
+# Subtest: T5: v2 requires the correct previous receipt, while v1 remains unchanged
+ok 76 - T5: v2 requires the correct previous receipt, while v1 remains unchanged
+  ---
+  duration_ms: 15.5417
+  type: 'test'
+  ...
+# Subtest: Known stale update is stopped before PUT; no blind latest substitution
+ok 77 - Known stale update is stopped before PUT; no blind latest substitution
+  ---
+  duration_ms: 9.1665
+  type: 'test'
+  ...
+# Subtest: A lost API response cannot be marked confirmed or automatically resubmitted
+ok 78 - A lost API response cannot be marked confirmed or automatically resubmitted
+  ---
+  duration_ms: 55.6933
+  type: 'test'
+  ...
+# Subtest: API success followed by RPC failure stops writes without fabricating success
+ok 79 - API success followed by RPC failure stops writes without fabricating success
+  ---
+  duration_ms: 6.0446
+  type: 'test'
+  ...
+# Subtest: Revision skips and updates without a prior receipt are refused synchronously
+ok 80 - Revision skips and updates without a prior receipt are refused synchronously
+  ---
+  duration_ms: 2.1241
+  type: 'test'
+  ...
+# Subtest: T1: original bytes verify against pinned receipt and matching proof (fixture)
+ok 81 - T1: original bytes verify against pinned receipt and matching proof (fixture)
+  ---
+  duration_ms: 201.4413
+  type: 'test'
+  ...
+# Subtest: T2: one-byte change with same size is a mismatch (fixture)
+ok 82 - T2: one-byte change with same size is a mismatch (fixture)
+  ---
+  duration_ms: 2.8466
+  type: 'test'
+  ...
+# Subtest: T4: an internally consistent modified receipt still fails its on-chain anchor (fixture)
+ok 83 - T4: an internally consistent modified receipt still fails its on-chain anchor (fixture)
+  ---
+  duration_ms: 1.7895
+  type: 'test'
+  ...
+# Subtest: T5: v2 does not pass as v1; original v1 still verifies (fixture)
+ok 84 - T5: v2 does not pass as v1; original v1 still verifies (fixture)
+  ---
+  duration_ms: 3.1009
+  type: 'test'
+  ...
+# Subtest: T6: changed complete receipt is caught by previously pinned fingerprint
+ok 85 - T6: changed complete receipt is caught by previously pinned fingerprint
+  ---
+  duration_ms: 10.8738
+  type: 'test'
+  ...
+# Subtest: T6: proof for a different TAR, chain, or version is never accepted
+ok 86 - T6: proof for a different TAR, chain, or version is never accepted
+  ---
+  duration_ms: 28.7957
+  type: 'test'
+  ...
+# Subtest: T8: matching bytes without reachable chain proof are unavailable, not verified
+ok 87 - T8: matching bytes without reachable chain proof are unavailable, not verified
+  ---
+  duration_ms: 75.3141
+  type: 'test'
+  ...
+# Subtest: T8: missing file is unavailable, not a fraud accusation
+ok 88 - T8: missing file is unavailable, not a fraud accusation
+  ---
+  duration_ms: 230.073
+  type: 'test'
+  ...
+# Subtest: Receipt cannot be issued on API success alone
+ok 89 - Receipt cannot be issued on API success alone
+  ---
+  duration_ms: 4.7676
+  type: 'test'
+  ...
+# Subtest: Snapshot protects file digest from mutation while awaiting RPC
+ok 90 - Snapshot protects file digest from mutation while awaiting RPC
+  ---
+  duration_ms: 2.751
+  type: 'test'
+  ...
+# Subtest: Snapshot protects receipt from mutation while awaiting RPC
+ok 91 - Snapshot protects receipt from mutation while awaiting RPC
+  ---
+  duration_ms: 100.7152
+  type: 'test'
+  ...
+# Subtest: Malformed proof or invalid receipt never yields a positive result
+ok 92 - Malformed proof or invalid receipt never yields a positive result
+  ---
+  duration_ms: 17.5304
+  type: 'test'
+  ...
+# Subtest: a malformed block height cannot yield an integrity verdict
+ok 93 - a malformed block height cannot yield an integrity verdict
+  ---
+  duration_ms: 1.3869
+  type: 'test'
+  ...
+1..93
+# tests 93
+# suites 0
+# pass 93
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53484.9132

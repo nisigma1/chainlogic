@@ -1,0 +1,129 @@
+{
+  "environment": "local Compellio Registry and local EVM",
+  "chainId": "31337",
+  "node": "v24.13.1",
+  "registryProcedure": [
+    "create",
+    "read version 1",
+    "update",
+    "read version 1 again",
+    "read version 2",
+    "read latest"
+  ],
+  "first": {
+    "status": "confirmed",
+    "receipt": {
+      "kind": "chainlogic-receipt/v1",
+      "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "chainId": "31337",
+      "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "version": 1,
+      "contractVersion": 0,
+      "manifest": {
+        "schemaVersion": 1,
+        "documentId": "5652921f-6d1a-4400-bfc4-455e43037cff",
+        "revision": 1,
+        "fileSha256": "cd28dc024e1b58cfef182838e29e4d4ddfae246a8dddae3077d79cca5abe95f4",
+        "fileSize": 200
+      },
+      "manifestChecksum": "0x443b6a4808d9d9ba0c5cac2201d07c5d46cb9e00035e6071c25df80b075232a4"
+    },
+    "receiptDigest": "9f3b80414e018e59e2368e087c0023aa4de8663fc9fb38cdefad0f3bf7bf114b"
+  },
+  "second": {
+    "status": "confirmed",
+    "receipt": {
+      "kind": "chainlogic-receipt/v1",
+      "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "chainId": "31337",
+      "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+      "version": 2,
+      "contractVersion": 1,
+      "manifest": {
+        "schemaVersion": 1,
+        "documentId": "5652921f-6d1a-4400-bfc4-455e43037cff",
+        "revision": 2,
+        "fileSha256": "2c14abb06dc6359bbf25bf525a5136ea9163bdbf8045b18425941f2b5688eda2",
+        "fileSize": 182
+      },
+      "manifestChecksum": "0x6f0318fd57d7cb844b2d33b98600f21f3002211e6fa6233b2ac9cbfceac91ded"
+    },
+    "receiptDigest": "5eec0f79876b569e3a75c494ddf31c525af97d35b656d21c883d417b74d8c5bb"
+  },
+  "results": {
+    "v1AfterV2": {
+      "status": "verified",
+      "code": "file_matches_pinned_version",
+      "scope": "registered-byte-integrity-only",
+      "proof": {
+        "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "chainId": "31337",
+        "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "version": 1,
+        "contractVersion": 0,
+        "checksum": "0x443b6a4808d9d9ba0c5cac2201d07c5d46cb9e00035e6071c25df80b075232a4",
+        "blockNumber": "3",
+        "blockHash": "0xa5609f699fd9012c4590b589abc0f3ba65f8220d5fe554534b2c9a9982905dc6"
+      }
+    },
+    "oneByteChange": {
+      "status": "mismatch",
+      "code": "file_changed",
+      "scope": "registered-byte-integrity-only",
+      "proof": {
+        "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "chainId": "31337",
+        "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "version": 1,
+        "contractVersion": 0,
+        "checksum": "0x443b6a4808d9d9ba0c5cac2201d07c5d46cb9e00035e6071c25df80b075232a4",
+        "blockNumber": "3",
+        "blockHash": "0xa5609f699fd9012c4590b589abc0f3ba65f8220d5fe554534b2c9a9982905dc6"
+      }
+    },
+    "v2AgainstV1": {
+      "status": "mismatch",
+      "code": "file_changed",
+      "scope": "registered-byte-integrity-only",
+      "proof": {
+        "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "chainId": "31337",
+        "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "version": 1,
+        "contractVersion": 0,
+        "checksum": "0x443b6a4808d9d9ba0c5cac2201d07c5d46cb9e00035e6071c25df80b075232a4",
+        "blockNumber": "3",
+        "blockHash": "0xa5609f699fd9012c4590b589abc0f3ba65f8220d5fe554534b2c9a9982905dc6"
+      }
+    },
+    "v2": {
+      "status": "verified",
+      "code": "file_matches_pinned_version",
+      "scope": "registered-byte-integrity-only",
+      "proof": {
+        "tarId": "urn:tar:eip155.31337:0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "chainId": "31337",
+        "contract": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+        "version": 2,
+        "contractVersion": 1,
+        "checksum": "0x6f0318fd57d7cb844b2d33b98600f21f3002211e6fa6233b2ac9cbfceac91ded",
+        "blockNumber": "3",
+        "blockHash": "0xa5609f699fd9012c4590b589abc0f3ba65f8220d5fe554534b2c9a9982905dc6"
+      }
+    }
+  },
+  "cli": [
+    {
+      "exitCode": 0,
+      "status": "verified"
+    },
+    {
+      "exitCode": 1,
+      "status": "mismatch"
+    },
+    {
+      "exitCode": 2,
+      "status": "unavailable"
+    }
+  ]
+}

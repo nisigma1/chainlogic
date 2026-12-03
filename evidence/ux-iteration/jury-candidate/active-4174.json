@@ -1,0 +1,27 @@
+{
+  "origin": "http://127.0.0.1:4174",
+  "health": {
+    "status": "ok",
+    "environment": "live",
+    "version": "0.3.1-local.1",
+    "build": "b110f18972e455e6b806b0c9c32939e8ca5455abb0c14e4ac2d61d83c090602a",
+    "instance": "28750fb85e497f7b5134a994ddaf3144cdba615bd715df92a215e73d5e9fed56"
+  },
+  "activeCandidate": "0.3.1-local.1+0d4843b1f9fbe5e7",
+  "activeSourceFingerprint": "0d4843b1f9fbe5e707b0ca6fe6a4eb4eca1e668130c4c73469c833355bf8cc62",
+  "directory": ".local/stabilization-demo",
+  "manifestFiles": 88,
+  "served": {
+    "index.html": "35d1045c23f309e735ca82e6bc764b8b6cd538999057cb88b68da5145d731cfc",
+    "app.js": "8a9d24c4d56282f7dc6fae8982eec5cd8586fe0801757bc275249c086890e86c",
+    "styles.css": "472023606a6964b471013dd8805a27da4f9238c849d2686d1806043ff6ba340e",
+    "chainlogic-logo.png": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6",
+    "vendor/qrcode.js": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
+  },
+  "requestedCandidate": "0.3.1-local.1+cfa43d33ecb9b9ce",
+  "activation": "blocked",
+  "commandOutcome": "rejected before execution",
+  "action": "Controlled stop of the identified existing ChainLogic process on 4174 to run the updated browser rehearsal there.",
+  "reportedReason": "blocked by policy",
+  "observedAt": "2026-11-29T21:28:45.692460+00:00"
+}

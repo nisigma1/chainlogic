@@ -1,0 +1,28 @@
+{
+  "activeCandidate": "0.3.1-local.1+d71041befe338f0d",
+  "activation": "running",
+  "sourceFingerprint": "d71041befe338f0dfba737ed838895b73b356e642dd8eddcb18685fa2eee10b0",
+  "directory": "C:\\Users\\Nisigma\\AppData\\Local\\Temp\\chainlogic-competition-29nov\\candidate",
+  "origin": "http://127.0.0.1:4174",
+  "processId": 20936,
+  "entryPoint": "tools/start-local-live.mjs",
+  "manifestFilesMatch": 88,
+  "servedAssetSha256": {
+    "/app.js": "48886159676229bbee9043d89361ef6ea1dacd3ab00f4f8651cd1e945177d808",
+    "/": "0fb6808764618b91ede7a794aed10d915d1901abad0154a08a66f65b764b21b5",
+    "/styles.css": "35b40a172d19728eda3ad5355187c6dd4b04461d20956413a13b41c9859e6d73",
+    "/chainlogic-logo.png": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6",
+    "/vendor/qrcode.js": "ea91d7118a5395289170da848b7c6758b996163bfbccf312591ab65a4911b7c0"
+  },
+  "health": {
+    "status": "ok",
+    "environment": "live",
+    "version": "0.3.1-local.1",
+    "build": "107468a68a83b16701e58a3345037f490530d317c74ebd80b9909a3242150a35",
+    "instance": "1388132c8c76a079806917c75f34029067c455b7db9d27ef28efd8a46e8aabec"
+  },
+  "registry": "http://127.0.0.1:56260",
+  "rpc": "http://127.0.0.1:58545",
+  "chainId": 31337,
+  "storage": "existing synthetic presentation storage separate from browser fixture"
+}

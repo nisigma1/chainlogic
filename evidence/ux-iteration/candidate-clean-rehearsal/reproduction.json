@@ -1,0 +1,32 @@
+{
+  "candidateId": "0.3.1-local.1+20626db198ab6f30",
+  "sourceFingerprint": "20626db198ab6f3086f6cfa72298536b490fc4dbad78dfd79fc2b80907711299",
+  "archiveSha256": "afa576a3b21cb9e7cfe28183c2744f9fc72299a8360df1bb1b06fc44f11326e8",
+  "completedAtUtc": "2026-11-27T01:33:53.900157+00:00",
+  "build": {
+    "freshExtraction": true,
+    "dependencies": "npm ci --ignore-scripts",
+    "command": "npm run build",
+    "node": "v24.13.1",
+    "npm": "11.8.0",
+    "osVersion": "10.0.26300",
+    "exactManifestFiles": 83,
+    "exactCompiledFiles": 36
+  },
+  "browser": {
+    "command": "uv run tools/browser-check.py --live --restart-app",
+    "runner": "tools/browser-check.py",
+    "version": "158.0.8127.37",
+    "isolatedPorts": {
+      "registry": 36060,
+      "rpc": 38545
+    },
+    "chainId": 31337,
+    "registryImage": "sha256:ae29e44fe2560aef75bb8a4c5a3be80016b1462856ffa7365204625235ded4e9",
+    "freshVolumes": true,
+    "browserChecks": "evidence/ux-iteration/candidate-clean-rehearsal/live/browser-checks.json",
+    "browserChecksSha256": "2e5b85cbe2ff2f5d1f56767c9d105bf3601b5c61e4b0ff6c13fc123c96e6e3cb",
+    "registryBuild": "Previously built patched Compellio v0.0.7 image, started with fresh isolated data. Registry and RPC failures were simulated by the fixture proxies.",
+    "humanAcceptance": false
+  }
+}

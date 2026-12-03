@@ -1,0 +1,1247 @@
+{
+  "schema": "chainlogic-buildmap",
+  "schemaVersion": 2,
+  "definitionVersion": "2.0",
+  "projectId": "chainlogic",
+  "meta": {
+    "title": "ChainLogic Build Map",
+    "created": "2026-11-25",
+    "verified": "2026-11-26",
+    "timezone": "Europe/Belgrade",
+    "deadline": "2026-12-13T23:59:00+01:00",
+    "internalTarget": "2026-12-12",
+    "selectionDay": "2026-12-17",
+    "ceremony": "2026-12-18",
+    "repositoryStatus": "Workspace lokal Windows në C:/Users/Nisigma/Downloads/chainlogic. U rikuperuan 127 skedarë nga arkivi i integruar. Pa repository Git, branch ose commit.",
+    "scope": "Dokumente private, versione dhe kontroll i dëftesës. Gjendja aktive e provave mbahet te kartat dhe docs/RELEASE_STATUS.md.",
+    "team": [
+      "Enis Qetaj",
+      "Gramoz Shala"
+    ],
+    "laneOwners": {
+      "A": "",
+      "B": ""
+    },
+    "updatedAt": "2026-11-27",
+    "revision": 13,
+    "teamRoles": {
+      "status": "provisional",
+      "Gramoz Shala": "Team Lead & Co-Founder",
+      "Enis Qetaj": "Co-Founder, Product Strategy & Business Development"
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "label": "Sfida 3 · brief v1.2",
+      "url": "https://kutia.net/wp-content/uploads/2026/11/BlockJump_Challenge_3_-_Cybersecurity_v1.2.pdf",
+      "status": "Lexuar, përfshirë pamjen e PDF-së",
+      "note": "Integrimi, kriteret, materialet dhe afati."
+    },
+    {
+      "id": "S2",
+      "label": "Faqja zyrtare e thirrjes",
+      "url": "https://kutia.net/block-jump-kosovo/open-innovation-challenges/",
+      "status": "Lexuar më 25.11.2026",
+      "note": "Formulari fillestar, datat dhe lidhjet e materialeve."
+    },
+    {
+      "id": "S3",
+      "label": "Getting Started · v1.1",
+      "url": "https://kutia.net/wp-content/uploads/2026/11/BlockJump_Getting_Started_Guide_Registry_API_BCBCTI_v1.1.pdf",
+      "status": "Lexuar; 3 faqe të kontrolluara vizualisht",
+      "note": "Registry, versionet, verifikimi dhe kufijtë e mjedisit."
+    },
+    {
+      "id": "S4",
+      "label": "Compellio · kontrata TAR",
+      "url": "https://github.com/compellio/dcap-token-smart-contract",
+      "status": "README i lexuar",
+      "note": "Checksum, JCS dhe lidhja e përmbajtjes me kontratën; versioni real i API-së testohet në CL2-04."
+    },
+    {
+      "id": "S5",
+      "label": "Shablloni zyrtar i raportit · v1.2",
+      "url": "https://kutia.net/wp-content/uploads/2026/11/BlockJump_PoC_Report_Template_v1.2.docx",
+      "status": "Lidhja u konfirmua; përmbajtja nuk u hap",
+      "note": "Mos shpik rubrikat. Shkarkohet dhe lexohet para CL2-16."
+    },
+    {
+      "id": "S6",
+      "label": "Registry · repository zyrtar",
+      "url": "https://github.com/compellio/DCAP.Web",
+      "status": "I lidhur nga udhëzuesi; README nuk u hap këtu",
+      "note": "Verifikoni versionin dhe Compose-in real në mjedisin e ekipit."
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "number": "01",
+      "name": "Një rast i qartë",
+      "date": "25–27 nëntor",
+      "start": "2026-11-25",
+      "end": "2026-11-27",
+      "outcome": "E dimë çfarë provojmë dhe kujt i duhet.",
+      "gate": "Një skenar demonstrimi, bazë e kontrolluar dhe kontakte të nisura."
+    },
+    {
+      "id": "p2",
+      "number": "02",
+      "name": "Prova para pamjes",
+      "date": "26–29 nëntor",
+      "start": "2026-11-26",
+      "end": "2026-11-29",
+      "outcome": "Skedari lidhet realisht me provën.",
+      "gate": "Origjinali kalon; ndryshimi dështon; dëftesa e v1 mbetet e njëjtë."
+    },
+    {
+      "id": "p3",
+      "number": "03",
+      "name": "Rrjedha që përdoret",
+      "date": "30 nëntor–3 dhjetor",
+      "start": "2026-11-30",
+      "end": "2026-12-03",
+      "outcome": "OJQ-ja dorëzon. Auditori kontrollon.",
+      "gate": "Dy role e përfundojnë rrjedhën pa hapa të fshehur në databazë."
+    },
+    {
+      "id": "p4",
+      "number": "04",
+      "name": "Provoje nën presion",
+      "date": "4–7 dhjetor",
+      "start": "2026-12-04",
+      "end": "2026-12-07",
+      "outcome": "Sulmi zbulohet. Kufijtë janë të qartë.",
+      "gate": "Testet kritike kalojnë; feedback-u ose mungesa e tij dokumentohet."
+    },
+    {
+      "id": "p5",
+      "number": "05",
+      "name": "Bëje bindëse",
+      "date": "8–10 dhjetor",
+      "start": "2026-12-08",
+      "end": "2026-12-10",
+      "outcome": "Kodi, raporti dhe videoja thonë të njëjtën gjë.",
+      "gate": "Materiale të riprodhueshme; plan adoptimi me prova, jo hamendësime."
+    },
+    {
+      "id": "p6",
+      "number": "06",
+      "name": "Dorëzo. Mbroje.",
+      "date": "11–18 dhjetor",
+      "start": "2026-12-11",
+      "end": "2026-12-18",
+      "outcome": "Dorëzim para afatit. Përgjigje të forta.",
+      "gate": "Synim: dërgim më 12 dhjetor. Prova e prezantimit më 14–16 dhjetor."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "CL2-01",
+      "phase": "p1",
+      "title": "Lidhe me punën reale",
+      "result": "Një pikë nisjeje: repo/branch i saktë, çfarë ekziston, dy përgjegjësi të ndara dhe kanali i dorëzimit.",
+      "lane": "AB",
+      "due": "2026-11-26",
+      "dependencies": [],
+      "acceptance": [
+        "Regjistrohen vendndodhja, commit-i, stack-u, git status dhe puna paralele; nuk fshihet asgjë.",
+        "Ekipi cakton kush mbulon A (teknikën) dhe B (produktin/përdoruesit). Aftësitë nuk supozohen.",
+        "Ruhet konfirmimi i aplikimit kur është i disponueshëm; formulari fillestar nuk quhet dorëzim final.",
+        "Hapet shablloni dhe kërkohet sqarim për kanalin final, gjuhën, aksesin privat dhe prezantimin; përgjigjet në pritje shënohen."
+      ],
+      "steps": [
+        "Kontrollo repo-n pa ndryshuar kodin.",
+        "Përditëso statuset vetëm për punën që shihet.",
+        "Dërgo pyetjet administrative pasi ekipi t’i miratojë."
+      ],
+      "why": "Një kontroll i përmbledhur na mbron nga rindërtimi i panevojshëm, jo një fazë e gjatë administrimi.",
+      "technical": "Repo e ChainLogic nuk është në materialet e inspektuara këtu. Përshkrimi i plotë i formularit nuk shihet në foto. Mungesa e përgjigjes administrative nuk e ndal provën lokale.",
+      "sources": [
+        "S2",
+        "S5"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-001",
+        "CL-002",
+        "CL-004",
+        "CL-005"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/EXECUTION.md; docs/SOURCES.md; docs/agent-assignments.json",
+      "notes": "Paketa u rikuperua dhe shablloni e rregullat u kontrolluan. Ekipi dha emailin dhe rolet paraprake. Sipas ekipit, Gramozi bëri regjistrimin fillestar. Dëshmia e regjistrimit dhe konfirmimi i roleve mbeten të hapura. Kanali i dorëzimit dhe qasja e jurisë ndiqen te CL2-20.",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "CL2-02",
+      "phase": "p1",
+      "title": "Nis me OJQ-në dhe auditorin",
+      "result": "Shënime nga kontaktet dhe një problem i përshkruar nga përdoruesi, ose një regjistër i qartë i mos-përgjigjeve.",
+      "lane": "B",
+      "due": "2026-11-27",
+      "dependencies": [],
+      "acceptance": [
+        "Synohen së paku një OJQ dhe një auditor/donator; kontaktet nuk paraqiten si partneritete.",
+        "Dokumentohet si dorëzohet sot një version, kush kontrollon, ku ka mosmarrëveshje dhe kush paguan.",
+        "Ftohet një person për provën e datës 4–7 dhjetor; mungesa e përgjigjes shënohet.",
+        "Përdoren dokumente sintetike në demo; material real merret vetëm me leje."
+      ],
+      "steps": [
+        "Nis ftesat paralelisht me integrimin.",
+        "Pyet për një rast konkret, jo vetëm “a ju pëlqen ideja?”.",
+        "Ruaj shënime me datë dhe rolin e personit."
+      ],
+      "why": "Plani i adoptimit fillon me një proces real, jo me tregun hipotetik në ditën e fundit.",
+      "technical": "Hipoteza për blerësin: organizata ose financuesi që mbulon kontrollin e dokumentacionit. Duhet verifikuar, jo vendosur si fakt.",
+      "sources": [
+        "S1"
+      ],
+      "critical": false,
+      "legacy": [
+        "CL-034",
+        "CL-037"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/ADOPTION.md; docs/adoption/interview-kit.md",
+      "notes": "Pyetjet dhe ftesat janë gati. Udhëzuesi i provës përdor ndërfaqen aktuale dhe raportet sintetike. Priten përzgjedhja e pjesëmarrësve, ftesat dhe konfirmimi i seancës.",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "CL2-03",
+      "phase": "p1",
+      "title": "Fikso demonstrimin qendror",
+      "result": "Një skenar: dorëzo v1 → ruaj dëftesën → ndrysho skedarin → zbulo mospërputhjen → regjistro v2 pa fshehur v1.",
+      "lane": "AB",
+      "due": "2026-11-27",
+      "dependencies": [],
+      "acceptance": [
+        "Rasti ka një projekt sintetik, një dokument kryesor dhe dy role: operator OJQ-je dhe auditor.",
+        "Premtimi është integritet pas regjistrimit; jo zbulim faturash të rreme, ligjshmëri apo identitet i certifikuar.",
+        "Tri pamje të produktit janë të qarta: dokumentet, regjistrimi/dëftesa, kontrolli i auditorit.",
+        "Kufiri i punës dhe lista e gjërave jashtë garës pranohen nga të dy."
+      ],
+      "steps": [
+        "Përgatit origjinalin dhe një kopje me ndryshim të dukshëm.",
+        "Shkruaj rezultatin që duhet të shohë auditori.",
+        "Mbaj të njëjtin skenar në kode, teste dhe prezantim."
+      ],
+      "why": "Një histori e fortë është më e vlefshme se një listë ekranesh pa provë.",
+      "technical": "Pas rregullimit të metadata-s ose ripërpunimit të PDF-së, bytes ndryshojnë edhe kur teksti duket njësoj. Produkti shpjegon këtë dhe nuk pretendon krahasim semantik.",
+      "sources": [],
+      "critical": false,
+      "legacy": [
+        "CL-003",
+        "CL-006",
+        "CL-007",
+        "CL-012"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/DEMO_SCRIPT.md; evidence/ux-iteration/blockjump-final/live/browser-checks.json",
+      "notes": "Skenari 1:55 dhe videoja 1:57 ndjekin regjistrimin nga ekrani, dorëzimin e dëftesës me kodin veçmas, krahasimin e dy kopjeve dhe v1 pas v2. Miratimi i ekipit mbetet i hapur.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-04",
+      "phase": "p2",
+      "title": "Registry real, jo mock",
+      "result": "Krijo, lexo dhe përditëso një TAR përmes API-së reale; ruaj përgjigjet dhe versionet e mjedisit.",
+      "lane": "A",
+      "due": "2026-11-28",
+      "dependencies": [
+        "CL2-01"
+      ],
+      "acceptance": [
+        "Registry dhe chain lokal nisen nga konfigurimi zyrtar i kontrolluar; versionet/image digest regjistrohen.",
+        "Krijimi, leximi, v1 dhe v2 provohen me përgjigje reale, jo JSON të fabrikuar.",
+        "Një regjistrim në një kohë; dështimi i rrjetit nuk shfaq sukses.",
+        "Wallet-i është vetëm për test; sekreti nuk futet në kod ose log-e."
+      ],
+      "steps": [
+        "Nis konfigurimin minimal të udhëzuesit.",
+        "Provo kërkesat përpara ndërfaqes.",
+        "Ruaj një shënim riprodhimi me komandat dhe rezultatet."
+      ],
+      "why": "Ky është rreziku i parë teknik; zgjidhet herët para dizajnit të hollësishëm.",
+      "technical": "Endpoint-et dhe forma e payload-it kontrollohen me Swagger-in e instalimit. Mos hamendëso nga versione të vjetra të kontratës. Nëse ngec: izolo një kërkesë dhe kërko ndihmë, mos zëvendëso integrimin me simulim.",
+      "sources": [
+        "S3",
+        "S6"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-013",
+        "CL-014",
+        "CL-016",
+        "CL-017"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "evidence/live-local/unmodified-release.json; evidence/live-local/registry-smoke.json; evidence/live-local/runtime.json; tools/compellio-registry.Dockerfile",
+      "notes": "Compellio v0.0.7 i pandryshuar kaloi v1 dhe ktheu gabim 500 në PUT. Mbi të njëjtin release një korrigjim i adresës lejoi v2. Prova reale lokale për POST/PUT/GET dhe indeksin e kontratës. Pranimi formal i korrigjimit nga gara mbetet i pakonfirmuar; shih docs/SOURCES.md.",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "CL2-05",
+      "phase": "p2",
+      "title": "Lidhe skedarin me provën",
+      "result": "Një kontroll i dyfishtë: bytes të skedarit → file hash; manifesti → checksum i versionit në kontratë.",
+      "lane": "A",
+      "due": "2026-11-29",
+      "dependencies": [
+        "CL2-04",
+        "CL2-03"
+      ],
+      "acceptance": [
+        "Manifesti përmban gjurmën SHA-256 të skedarit, një ID dokumenti dhe revision; pa emra personalë ose lidhje private.",
+        "Verifikuesi llogarit hash-in nga skedari i kontrolluar, jo nga emri ose URL-ja.",
+        "Payload-i i saktë i versionit kanonizohet me JCS dhe krahasohet me provën on-chain.",
+        "Origjinali kalon; ndryshimi i bytes ose i manifestit jep mospërputhje; mungesa e provës jep “Nuk mund të verifikohet”."
+      ],
+      "steps": [
+        "Përcakto manifestin minimal dhe fixture-t.",
+        "Ndaji llogaritjet e skedarit nga ato të JSON-it.",
+        "Ruaj një rezultat pozitiv dhe dy negativë."
+      ],
+      "why": "Pa këtë lidhje, kemi regjistrim metadata-sh, jo verifikim dokumenti.",
+      "technical": "Modeli minimal i propozuar: {schemaVersion, documentId, revision, fileSha256, fileSize}. Identiteti dhe lejet qëndrojnë në aplikacion. Kontrata/ABI dhe payload-i real konfirmohen në CL2-04. Mos shpik canonicalisation; përdor implementim JCS të testuar.",
+      "sources": [
+        "S3",
+        "S4"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-009",
+        "CL-015"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "evidence/live-local/registry-smoke.json; evidence/current/independent-review.md",
+      "notes": "Bytes → SHA-256 → manifest JCS → checksum i kontratës. U rillogaritën në mënyrë të pavarur për dy versione; testet e shfletuesit përfshijnë edhe dështimet.",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "CL2-06",
+      "phase": "p2",
+      "title": "Fikso dëftesën e dorëzimit",
+      "result": "Një dëftesë e eksportueshme që e mban auditori: chain ID + TAR/kontratë + version + checksum i manifestit.",
+      "lane": "A",
+      "due": "2026-11-29",
+      "dependencies": [
+        "CL2-05"
+      ],
+      "acceptance": [
+        "Dëftesa e v1 e ruajtur jashtë aplikacionit kontrollon gjithmonë v1, jo endpoint-in “latest”.",
+        "Një v2 e vlefshme nuk mund të kalojë si dorëzimi i v1; testohen edhe TAR/chain të ndërruar.",
+        "Dëftesa nuk përmban çelësa, tokenë aksesi apo të dhëna sensitive.",
+        "Origjina e dëftesës konfirmohet në dorëzim përmes një kanali të njohur; vetëm posedimi i QR-së nuk provon identitetin e OJQ-së."
+      ],
+      "steps": [
+        "Eksporto referencën e parë dhe ruaje si fixture.",
+        "Regjistro v2 dhe ndrysho linkun e shfaqur.",
+        "Kontrollo v1 me referencën e ruajtur."
+      ],
+      "why": "Diferencimi ynë: kontrollohet ajo që u dorëzua, jo thjesht çfarë tregon serveri sot.",
+      "technical": "Një server i komprometuar mund të prodhojë regjistrim të ri. Dëftesa e ruajtur më herët është pika e besimit. Pa të, nuk premtojmë zbulim të çdo zëvendësimi të referencës. Ora e aplikacionit nuk është vulë kohore e certifikuar.",
+      "sources": [
+        "S3"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-010",
+        "CL-018"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "evidence/browser-current/live/retained-v1.json; evidence/browser-current/live/browser-checks.json; evidence/ux-iteration/after/live/browser-checks.json",
+      "notes": "Eksporti v1 mbeti identik pas v2. Ndarja e skedarit, dëftesës dhe gjurmës së marrë veçmas provohet nga ndërfaqja.",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "CL2-07",
+      "phase": "p3",
+      "title": "Dy role. Akses real.",
+      "result": "Llogari të parapërgatitura për operatorin dhe auditorin, me leje të zbatuara në server dhe te skedarët.",
+      "lane": "A",
+      "due": "2026-11-30",
+      "dependencies": [
+        "CL2-01",
+        "CL2-03"
+      ],
+      "acceptance": [
+        "Operatori shkruan vetëm në projektin e vet; auditori vetëm lexon/verifikon projektin e caktuar.",
+        "Pa hyrje ose pa caktim: dokumenti, metadata private dhe skedari nuk ekspozohen.",
+        "Ndërrimi i ID-së së projektit/dokumentit dhe hapja direkte e skedarit nuk anashkalojnë lejet.",
+        "Mekanizmi i hyrjes është standard; nuk krijohet kriptografi ose panel administrimi i ri."
+      ],
+      "steps": [
+        "Përdor autentikimin ekzistues kur është i përshtatshëm.",
+        "Krijo dy projekte testimi për kufijtë e aksesit.",
+        "Kontrollo çdo rrugë backend, jo vetëm butonat."
+      ],
+      "why": "Privatësia mbrohet në rrugën reale të leximit, jo duke fshehur një ekran.",
+      "technical": "Roli i adminit është konfigurim i kontrolluar jashtë UI-së për PoC. Operatori i serverit mbetet kufi besimi për ruajtjen; kjo nuk është garanci kundër vjedhjes së skedarit.",
+      "sources": [],
+      "critical": false,
+      "legacy": [
+        "CL-008",
+        "CL-011",
+        "CL-019"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "tests/app.test.mjs; evidence/browser-current/live/browser-checks.json; evidence/current/independent-review.md",
+      "notes": "Lejet në server u provuan për dy projekte me anëtarësi të ndara, shkarkime dhe verifikim. Vetëm operatorët e projektit regjistrojnë.",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "CL2-08",
+      "phase": "p3",
+      "title": "Ngarko dhe regjistro",
+      "result": "Operatori ngarkon skedarin privat dhe merr statusin real të regjistrimit, pa ndërhyrje manuale.",
+      "lane": "A",
+      "due": "2026-12-02",
+      "dependencies": [
+        "CL2-05",
+        "CL2-06",
+        "CL2-07"
+      ],
+      "acceptance": [
+        "Skedari origjinal ruhet privat dhe hash-i lidhet me bytes e ruajtura; emri i storage-it nuk kontrollohet nga klienti.",
+        "Regjistrimi në pritje ose i dështuar nuk quhet i përfunduar.",
+        "Klikimi i dyfishtë/riprovimi kontrollohet; nuk krijohen paqartësi rreth versionit të dorëzuar.",
+        "Kufiri i madhësisë dhe formati i lejuar dokumentohen; skedarët e papranueshëm refuzohen qartë."
+      ],
+      "steps": [
+        "Lidh rrjedhën me API-në reale.",
+        "Shto pending, sukses dhe dështim të lexueshëm.",
+        "Provo skedar të munguar dhe kërkesë të përsëritur."
+      ],
+      "why": "Teknika bëhet produkt vetëm kur përdoruesi e kryen vetë rrjedhën.",
+      "technical": "Një shërbim aplikacioni + DB e vogël + storage privat + Registry. Mos hap portat e Registry/RPC për shkrim publik. Lista e skedarëve shërben vetëm këtë rrjedhë, jo menaxhim të plotë OJQ-je.",
+      "sources": [],
+      "critical": true,
+      "legacy": [
+        "CL-020",
+        "CL-021",
+        "CL-022"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "tests/app.test.mjs; tests/live-adapter.test.mjs; evidence/ux-iteration/operator-registration/live/browser-checks.json",
+      "notes": "Regjistrimi v1/v2 dhe shkarkimi i dëftesës kaluan nga ndërfaqja e operatorit me Compellio/Anvil lokal. Mbrojtjet e serverit për ruajtjen, validimin, idempotencën dhe rezultatet e pakonfirmuara ruhen.",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "CL2-09",
+      "phase": "p3",
+      "title": "Ekrani i auditorit",
+      "result": "Auditori zgjedh skedarin dhe dëftesën, pastaj merr një rezultat që shpjegon çfarë u kontrollua.",
+      "lane": "B",
+      "due": "2026-12-03",
+      "dependencies": [
+        "CL2-08",
+        "CL2-06"
+      ],
+      "acceptance": [
+        "Kontrolli përdor skedarin e auditorit dhe versionin e fiksuar, me të dhëna reale nga verifikuesi.",
+        "Shfaqen veçmas: përputhja e skedarit, prova e manifestit dhe versioni/referenca.",
+        "Rezultatet janë “Përputhet”, “Nuk përputhet” ose “Nuk mund të verifikohet”; pa jeshile për gabime rrjeti.",
+        "Mesazhi shpjegon kufirin: integriteti nuk provon vërtetësinë e shpenzimit; pamja punon edhe në telefon."
+      ],
+      "steps": [
+        "Ndërto ekranin nga output-i real i CL2-05.",
+        "Përdor fjalë që i kupton auditori, jo vetëm hash-e.",
+        "Provo keyboard, ngarkim dhe gjendje boshe."
+      ],
+      "why": "Kjo është pamja kryesore e demonstrimit dhe pika ku përdoruesi e kupton vlerën.",
+      "technical": "B mund të marrë UI-në vetëm pasi ekipi konfirmon aftësitë; përndryshe A e zbaton dhe B teston rrjedhën. Nuk supozohet se secili anëtar programon.",
+      "sources": [],
+      "critical": true,
+      "legacy": [
+        "CL-024",
+        "CL-012"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "evidence/ux-iteration/blockjump-final/live/browser-checks.json; docs/RELEASE_STATUS.md",
+      "notes": "Auditori jep dëftesën, kodin veçmas dhe një skedar për krahasim. U provuan formati i kodit, tri rezultatet, gabimet e referencës dhe pamjet 320/390 px.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-10",
+      "phase": "p3",
+      "title": "Historik dhe ndarje e qartë",
+      "result": "Versionet v1/v2, dëftesa e shkarkueshme dhe link/QR me version të fiksuar në të njëjtën pamje.",
+      "lane": "B",
+      "due": "2026-12-03",
+      "dependencies": [
+        "CL2-06",
+        "CL2-08"
+      ],
+      "acceptance": [
+        "v1 mbetet i lexueshëm dhe i dallueshëm pasi krijohet v2.",
+        "QR-ja hap referencën e versionit; nuk përmban token që jep dokumentin publikisht.",
+        "Auditori e merr kopjen e dëftesës jashtë kontrollit të serverit para provës së manipulimit.",
+        "Pa autorizim nuk shkarkohet dokumenti; nuk premtohet revokim i kopjeve tashmë të shkarkuara."
+      ],
+      "steps": [
+        "Bashko historikun, dëftesën dhe ndarjen në një ekran.",
+        "Kontrollo që latest dhe dorëzimi origjinal dallohen.",
+        "Testo QR/link në telefon."
+      ],
+      "why": "Versioni i fiksuar duhet të jetë i kuptueshëm, jo vetëm saktë në databazë.",
+      "technical": "QR-ja nuk është kriter zyrtar; është pjesë e idesë së ekipit. Pa kohë, hiq kamerën e integruar, por mbaj linkun dhe dëftesën.",
+      "sources": [],
+      "critical": false,
+      "legacy": [
+        "CL-023",
+        "CL-025"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "evidence/ux-iteration/blockjump-final/live/browser-checks.json; evidence/ux-iteration/blockjump-final/live/version-qr.png; evidence/ux-iteration/blockjump-final/backend-windows.tap",
+      "notes": "Lidhja dhe QR-ja mbeten të lidhura me v1 pas regjistrimit të v2. Hyrja dhe anëtarësia janë të domosdoshme. Në lidhjen e v1, dëftesa e v2 refuzohet edhe me kodin e saj të saktë. Origjinali dhe kopja me një bajt të ndryshuar dhanë rezultate të ndryshme në të njëjtën URL.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-11",
+      "phase": "p4",
+      "title": "Verifiko jashtë dashboard-it",
+      "result": "Një komandë verifikon skedarin dhe dëftesën pa UI-në ose endpoint-in /verify të ChainLogic.",
+      "lane": "A",
+      "due": "2026-12-04",
+      "dependencies": [
+        "CL2-05",
+        "CL2-06"
+      ],
+      "acceptance": [
+        "Verifikuesi përdor manifestin e eksportuar dhe një RPC të zgjedhur nga kontrolluesi, jo një përgjigje “valid: true”.",
+        "Origjinali dhe i ndryshuari japin rezultate të ndryshme edhe kur UI-ja është e fikur.",
+        "Synohet një provë në testnet publik me wallet testimi; ruhen chain/kontrata/versioni dhe log-u.",
+        "Nëse mbetet vetëm lokal, kufiri deklarohet dhe hiqet pretendimi për pavarësi nga operatori i chain-it."
+      ],
+      "steps": [
+        "Ripërdor logjikën e pastër të verifikimit në një CLI të vogël.",
+        "Fik aplikacionin dhe ekzekuto fixture-t.",
+        "Provo testnet-in pa të dhëna sensitive."
+      ],
+      "why": "Një kontroll i riprodhueshëm e dallon provën nga një etiketë në ekran.",
+      "technical": "Testnet-i publik është objektiv konkurrues i planit, jo detyrim shtesë i thirrjes. Gateway/RPC mund të dështojë; kjo jep rezultat të papërcaktuar, jo sukses. Mos përdor chain lokal si pretendim besimi të pavarur.",
+      "sources": [
+        "S3",
+        "S4"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-026",
+        "CL-018"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "evidence/ux-iteration/blockjump-final/live/browser-checks.json; docs/RELEASE_STATUS.md",
+      "notes": "Pasi u ndal aplikacioni i provës, CLI përdori dëftesën e eksportuar, kodin e ruajtur veçmas dhe RPC-në lokale. Origjinali dha 0 dhe kopja e ndryshuar 1. Testnet-i mbetet i paprovuar dhe kufiri i zinxhirit lokal deklarohet.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-12",
+      "phase": "p4",
+      "title": "Kalo testet që na kundërshtojnë",
+      "result": "Rezultate të regjistruara për manipulim, ndërrim reference, akses pa leje dhe dështim infrastrukture.",
+      "lane": "AB",
+      "due": "2026-12-06",
+      "dependencies": [
+        "CL2-09",
+        "CL2-10",
+        "CL2-11"
+      ],
+      "acceptance": [
+        "Testet T1–T9 të planit ekzekutohen dhe kanë rezultat, mjedis dhe commit; nuk janë vetëm listë.",
+        "Ndryshimi i skedarit në të njëjtin link dhe kalimi nga v1 në v2 nuk maskohen.",
+        "Rrugët private refuzojnë qasje pa leje; as error logs nuk nxjerrin sekrete.",
+        "Të dy rishikojnë kontrollet kritike; defektet që japin verifikim të rremë nuk shtyhen pas dorëzimit."
+      ],
+      "steps": [
+        "Ekzekuto testet nga fixture-t, jo vetëm me dorë.",
+        "Ruaj një raport të shkurtër dhe reproducible.",
+        "Rregullo dhe ritesto shkaqet, jo vetëm mesazhet."
+      ],
+      "why": "Ky është kontrolli i sigurisë së premtimit tonë.",
+      "technical": "Rishikimi me dy persona vlen këtu dhe në dorëzim; nuk kërkohet për çdo mikrondryshim. Nëse një test i integritetit dështon, nuk quhet produkt i përfunduar.",
+      "sources": [],
+      "critical": true,
+      "legacy": [
+        "CL-027",
+        "CL-028",
+        "CL-029",
+        "CL-030",
+        "CL-031"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/RELEASE_STATUS.md; evidence/ux-iteration/blockjump-final/backend-windows.tap; evidence/ux-iteration/blockjump-final/symlink-linux.tap; evidence/ux-iteration/blockjump-final/live/browser-checks.json",
+      "notes": "Kandidati d71041befe338f0d kaloi 114 teste në Windows, një rast veçmas në Linux dhe 16 kontrolle në Chrome me Registry/Anvil lokal. T1–T9 dhe provat e shtresave lidhen në status. Rishikimi i ekipit mbetet i hapur.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-13",
+      "phase": "p4",
+      "title": "Provoje me një përdorues",
+      "result": "Një seancë e dokumentuar ku përdoruesi kryen rrjedhën, ose deklarim i saktë se validimi ende mungon.",
+      "lane": "B",
+      "due": "2026-12-06",
+      "dependencies": [
+        "CL2-02",
+        "CL2-09"
+      ],
+      "acceptance": [
+        "Personi provon origjinalin dhe kopjen e ndryshuar pa ia shpjeguar çdo klikim.",
+        "Regjistrohen pika e bllokimit, kuptimi i rezultatit dhe krahasimi me procesin e tij aktual.",
+        "Maten vetëm gjëra të vëzhguara; nuk shpiken kursime ose përqindje.",
+        "Në mungesë përdoruesi: regjistrohen ftesat/mos-përgjigjet dhe demo e brendshme quhet e brendshme."
+      ],
+      "steps": [
+        "Përdor kontaktet e CL2-02.",
+        "Kërko një veprim dhe vëzhgoje.",
+        "Kthe feedback-un kritik te CL2-14, jo te një listë funksionesh të reja."
+      ],
+      "why": "Prova e përdorimit është më e vlefshme se një listë logos që nuk janë partnerë.",
+      "technical": "Nuk e bllokon ngrirjen teknike vetëm mungesa e një partneri. Por mungesa e validimit mbetet dobësi në adoptim dhe thuhet hapur.",
+      "sources": [],
+      "critical": false,
+      "legacy": [
+        "CL-035",
+        "CL-037"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/ADOPTION.md; docs/adoption/interview-kit.md",
+      "notes": "Protokolli i provës u përshtat me kandidatin aktual. Seanca përfshin regjistrimin nga ekrani, dorëzimin e gjurmës veçmas, krahasimin e dy kopjeve me të njëjtin emër dhe rikontrollin e v1 pas v2. Fleta e vëzhgimit është gati për kohën, ndihmën dhe interpretimin e rezultatit. Në pritje të seancës me një person nga OJQ-ja ose auditimi.",
+      "updatedAt": "2026-11-26"
+    },
+    {
+      "id": "CL2-14",
+      "phase": "p4",
+      "title": "Ngrije bërthamën e provuar",
+      "result": "Një version i etiketuar që niset pastër dhe e përfundon demonstrimin pa defekte kritike.",
+      "lane": "A",
+      "due": "2026-12-07",
+      "dependencies": [
+        "CL2-12"
+      ],
+      "acceptance": [
+        "Anëtari tjetër e nis me udhëzimet; testet e integritetit kalojnë sërish.",
+        "Përmirësohen vetëm pengesat kryesore të përdorimit; dokumentohen kufizimet e mbetura.",
+        "Sekretet, të dhënat sintetike dhe varësitë/licencat kontrollohen përpara paketimit.",
+        "Regjistrohet commit-i final i bërthamës; nga kjo pikë shtohen vetëm rregullime të nevojshme."
+      ],
+      "steps": [
+        "Pastro instalimin në një mjedis tjetër.",
+        "Bëj reset të të dhënave demo dhe përsërite.",
+        "Etiketo versionin që do të filmohet."
+      ],
+      "why": "Një demo e besueshme ka nevojë për riprodhim, jo për fat.",
+      "technical": "Pa live deployment të sigurt, përdor demo lokale të riprodhueshme dhe video të etiketuar saktë. Mos ekspozo shërbime të pambrojtura vetëm për të pasur një URL.",
+      "sources": [],
+      "critical": true,
+      "legacy": [
+        "CL-032",
+        "CL-033"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/submission/verification.json; evidence/ux-iteration/blockjump-final/backend-windows.tap; evidence/ux-iteration/blockjump-final/live/browser-checks.json; docs/EXECUTION.md",
+      "notes": "U verifikuan manifesti, kompilimi nga lockfile dhe pema e burimit në ZIP dhe pakon Git. Paketa mbart commit-in lokal të kandidatit dhe licencat për varësitë e përfshira. Riprovimi nga anëtari i dytë mbetet i hapur.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-15",
+      "phase": "p5",
+      "title": "Shkruaj rrugën e adoptimit",
+      "result": "Një faqe: përdoruesi, blerësi, problemi, alternativa aktuale, kanali i arritjes dhe pilot i kufizuar.",
+      "lane": "B",
+      "due": "2026-12-08",
+      "dependencies": [
+        "CL2-02",
+        "CL2-13"
+      ],
+      "acceptance": [
+        "Çdo pohim shënohet si i vëzhguar, hipotezë ose plan; partneritetet nuk shpiken.",
+        "Përcaktohet kush e miraton pagesën dhe çfarë prove do t’i duhej; çmimi mbetet hipotezë kur s’është testuar.",
+        "Propozohet pilot me një projekt dhe matje të qarta; interesi verbal ndahet nga pranimi për pilot.",
+        "Shpjegohet pse ky kontroll ka vlerë krahas procesit aktual dhe kur blockchain nuk është i nevojshëm."
+      ],
+      "steps": [
+        "Sintetizo CL2-02 dhe CL2-13.",
+        "Përshkruaj si arrijmë klientin e parë.",
+        "Shëno çfarë do ta rrëzonte hipotezën e biznesit."
+      ],
+      "why": "Kriteri i adoptimit kërkon më shumë se “OJQ-të janë tregu ynë”.",
+      "technical": "Hipotezë pilot: dokumentacion i një projekti, për një periudhë të kufizuar, me kontroll të versionit dhe feedback. Nuk është marrëveshje ekzistuese.",
+      "sources": [
+        "S1"
+      ],
+      "critical": false,
+      "legacy": [
+        "CL-036",
+        "CL-037"
+      ],
+      "afterSubmission": false,
+      "status": "done",
+      "owner": "",
+      "evidence": "docs/ADOPTION.md; docs/adoption/interview-kit.md",
+      "notes": "Plani i adoptimit është i shkruar. Përcakton përdoruesit, blerësin e mundshëm, çfarë prove do t’i duhej, alternativat dhe matjet e pilotit. Validimi me përdorues mbetet te CL2-02 dhe CL2-13.",
+      "updatedAt": "2026-11-27"
+    },
+    {
+      "id": "CL2-16",
+      "phase": "p5",
+      "title": "Raporti që përputhet me kodin",
+      "result": "Raport në shabllonin zyrtar, brenda kufirit, me prova dhe kufij të lexueshëm.",
+      "lane": "B",
+      "due": "2026-12-09",
+      "dependencies": [
+        "CL2-14",
+        "CL2-15"
+      ],
+      "acceptance": [
+        "Shablloni real është lexuar dhe ndiqet; rubrikat nuk shpiken.",
+        "Çdo funksion i pretenduar shihet në versionin e ngrirë dhe ka provë përkatëse.",
+        "Shpjegohen problemi, përdorimi i Compellio-s, provat, kufijtë dhe adoptimi aty ku e kërkon shablloni.",
+        "Kontrollohen kufiri 4 faqe dhe gjuha/formati i pranuar; pa pretendime për produkt të gatshëm për prodhim."
+      ],
+      "steps": [
+        "Plotëso shabllonin, jo një dokument paralel.",
+        "Lidh pretendimet me teste dhe commit.",
+        "Lexoje si vlerësues që nuk e njeh projektin."
+      ],
+      "why": "Raporti duhet ta bëjë provën të lehtë për t’u ndjekur.",
+      "technical": "Përmbajtja e DOCX nuk u hap gjatë krijimit të kësaj harte. CL2-01 e zgjidh këtë herët; ai nuk zëvendësohet me rubrika të hamendësuara.",
+      "sources": [
+        "S1",
+        "S5"
+      ],
+      "critical": false,
+      "legacy": [
+        "CL-038"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/submission/report/ChainLogic-PoC-Report-candidate.pdf; docs/submission/verification.json; docs/SOURCES.md",
+      "notes": "Raporti me 2 faqe sipas shabllonit zyrtar citon burimin d71041befe338f0d dhe provat e tij. Lidhjet për vlerësuesin dhe miratimi i korrigjimit Compellio mbeten të pakonfirmuara.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-17",
+      "phase": "p5",
+      "title": "Videoja: provoje në 120 sekonda",
+      "result": "Video dyminutëshe e produktit real, me origjinalin, manipulimin dhe referencën e v1.",
+      "lane": "B",
+      "due": "2026-12-10",
+      "dependencies": [
+        "CL2-14"
+      ],
+      "acceptance": [
+        "Pjesa kryesore tregon funksionimin real; nuk paraqitet mock-up si produkt.",
+        "Duket ruajtja e dëftesës, kontrolli pozitiv dhe dështimi pas ndryshimit.",
+        "Rrjeti dhe kufijtë e pavarësisë deklarohen saktë; pa të dhëna personale në ekran.",
+        "Audio/teksti lexohen; videoja hapet për vlerësuesin dhe përputhet me raportin."
+      ],
+      "steps": [
+        "Përdor skenarin 120-sekondësh të planit.",
+        "Regjistro versionin e ngrirë dhe ruaj kopjen origjinale.",
+        "Provo linkun me akses të vlerësuesit."
+      ],
+      "why": "Tregimi bëhet i fortë kur juria sheh të dështojë një ndryshim i qëllimshëm.",
+      "technical": "Përgatit një regjistrim rezervë të të njëjtit build; mos i fsheh dështimet me një ndërfaqe që imiton sukses.",
+      "sources": [
+        "S1"
+      ],
+      "critical": false,
+      "legacy": [
+        "CL-039"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/submission/video/ChainLogic-candidate.mp4; docs/DEMO_SCRIPT.md; evidence/ux-iteration/blockjump-final/live/browser-checks.json",
+      "notes": "Videoja 117 sekonda është nga prova reale lokale në Chrome dhe mbyllet me pilotin e propozuar. Skenari në shqip është 1:55 sipas ndarjes së kohës. Qasja e vlerësuesit te videoja mbetet e pakonfirmuar.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-18",
+      "phase": "p5",
+      "title": "Kodi që niset nga dikush tjetër",
+      "result": "Repository me README, konfigurim shembull, fixture, verifikues dhe rezultate testesh.",
+      "lane": "A",
+      "due": "2026-12-10",
+      "dependencies": [
+        "CL2-14",
+        "CL2-11"
+      ],
+      "acceptance": [
+        "Nisja dhe komanda e demonstrimit janë provuar nga anëtari tjetër.",
+        "Versionet, konfigurimi dhe kufijtë lokal/testnet janë të dokumentuar.",
+        "Nuk ka çelësa, tokenë, materiale private ose claim-e të pambështetura.",
+        "Repository është publik ose Compellio ka akses sipas udhëzimit të konfirmuar."
+      ],
+      "steps": [
+        "Përfshi .env.example pa sekrete dhe fixture sintetike.",
+        "Kontrollo instalimin dhe licencat e varësive.",
+        "Ruaj commit-in që korrespondon me videon."
+      ],
+      "why": "Vlerësuesi duhet të kontrollojë provën pa pasur nevojë për kompjuterin tuaj.",
+      "technical": "Mos ndrysho historinë e repo-s ose fshi punën ekzistuese për paketim. Nëse është ekspozuar një sekret, trajto rotacionin dhe pastrimin si incident, jo si thjesht heqje rreshti.",
+      "sources": [
+        "S1"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-040"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/submission/ChainLogic-source-candidate.zip; docs/submission/ChainLogic-jury-source.bundle; START_HERE.md; evidence/ux-iteration/blockjump-final/live/browser-checks.json; docs/submission/verification.json",
+      "notes": "Kandidati d71041befe338f0d u kompilua në kopjen e pastër dhe u provua me integrim lokal. ZIP-i dhe pakoja Git kanë të njëjtën pemë. Klonimi i pakos u provua lokalisht. Qasja e jurisë dhe prova nga anëtari i dytë mbeten të hapura.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-19",
+      "phase": "p6",
+      "title": "Prova finale e dy personave",
+      "result": "Kontroll i përbashkët i produktit dhe të gjitha lidhjeve, në kushtet e vlerësuesit.",
+      "lane": "AB",
+      "due": "2026-12-11",
+      "dependencies": [
+        "CL2-16",
+        "CL2-17",
+        "CL2-18",
+        "CL2-15"
+      ],
+      "acceptance": [
+        "Raporti, videoja dhe repo tregojnë të njëjtin build dhe të njëjtat kufizime.",
+        "Të dy provojnë hyrjen, fixture-t, verifikimin e pavarur dhe një skenar dështimi.",
+        "Kontrollohen kufijtë e formatit, akseset private dhe kanali i dorëzimit.",
+        "Mbyllen defektet kritike; ruhet një checklist e vetme, jo procedura për çdo detyrë."
+      ],
+      "steps": [
+        "Njëri sillet si vlerësues pa kontekst.",
+        "Kontrolloni pakon nga zero.",
+        "Ruani miratimin final me commit dhe lidhje."
+      ],
+      "why": "Ky është vendi për kontroll të fortë nga dy persona.",
+      "technical": "Nëse një artefakt mungon ose integrimi s’punon, pakoja nuk shpallet gati. Statusi në këtë hartë është shënim i ekipit, jo vërtetim automatik.",
+      "sources": [
+        "S1"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-041"
+      ],
+      "afterSubmission": false,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/RELEASE_STATUS.md; docs/submission/verification.json; evidence/ux-iteration/blockjump-final/live/browser-checks.json; evidence/ux-iteration/blockjump-final/active-4174.json",
+      "notes": "Prova automatike e kandidatit kaloi me dy sesione në 4174 dhe në ruajtje të veçuar. Në të njëjtën portë u verifikua më pas instalimi demonstrues me të njëjtin build. Prova e përbashkët dhe miratimi i ekipit mbeten të hapura.",
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "CL2-20",
+      "phase": "p6",
+      "title": "Dorëzo dhe ruaj dëshminë",
+      "result": "Pakoja finale e dërguar në kanalin e konfirmuar, me provë dërgimi/pranimi.",
+      "lane": "AB",
+      "due": "2026-12-12",
+      "dependencies": [
+        "CL2-19"
+      ],
+      "acceptance": [
+        "Synohet 12 dhjetor; 13 dhjetori lihet rezervë, jo ditë funksionesh të reja.",
+        "Dërgohen raporti, kodi dhe videoja sipas udhëzimeve të organizatorit.",
+        "Ruhet timestamp, lidhjet/versionet dhe konfirmimi; screenshot i formularit të mbushur nuk mjafton.",
+        "Nëse përgjigjja është në pritje, dallohet dërgimi nga pranimi administrativ."
+      ],
+      "steps": [
+        "Kontrolloni afatin zyrtar për ndryshime.",
+        "Dorëzoni vetëm pasi ekipi e miraton pakon.",
+        "Ruani dëshminë në një vend të përbashkët."
+      ],
+      "why": "Produkt i mirë pa dorëzim të plotë nuk është aplikim i plotë.",
+      "technical": "Afati i verifikuar: 13.12.2026, 23:59 CET. Kjo hartë nuk dërgon formularë, email-e apo materiale vetë.",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "critical": true,
+      "legacy": [
+        "CL-042"
+      ],
+      "afterSubmission": false,
+      "status": "unknown",
+      "owner": "",
+      "evidence": "docs/submission/verification.json; docs/SOURCES.md; docs/RELEASE_STATUS.md",
+      "notes": "ZIP-i, pakoja Git për import, raporti dhe videoja janë përgatitur lokalisht. Kanali përfundimtar, qasja e jurisë, pranueshmëria e korrigjimit Compellio dhe dëshmia e dorëzimit mbeten të hapura.",
+      "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "CL2-21",
+      "phase": "p6",
+      "title": "Përgatitu për pyetjet e jurisë",
+      "result": "Dy persona që mund ta shpjegojnë të njëjtën provë dhe kufijtë e saj; demo rezervë gati.",
+      "lane": "AB",
+      "due": "2026-12-16",
+      "dependencies": [
+        "CL2-20"
+      ],
+      "acceptance": [
+        "Provohen pyetjet e vështira të planit me përgjigje të mbështetura në kod/prova.",
+        "Konfirmohen forma, gjuha, pjesëmarrja dhe koha e Selection Day; nuk shpiket kohëzgjatja e pitch-it.",
+        "Të dy e drejtojnë demonstrimin dhe e dallojnë problemin e rrjetit nga mospërputhja.",
+        "Për 17 dhjetor online dhe 18 dhjetor ceremoninë ruhet plani sipas konfirmimit të organizatorit."
+      ],
+      "steps": [
+        "Bëni një provë pyetje–përgjigje më 14–16 dhjetor.",
+        "Mbani videon dhe fixture-t si rezervë.",
+        "Mos e ndryshoni build-in e dorëzuar pa shpjegim."
+      ],
+      "why": "Dorëzimi mbyll pakon; përgatitja e ekipit mbyll prezantimin.",
+      "technical": "Kjo detyrë është pas dorëzimit dhe nuk hyn në numrin e rezultateve që duhen mbyllur për 12 dhjetor.",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "critical": false,
+      "legacy": [
+        "CL-043"
+      ],
+      "afterSubmission": true,
+      "status": "progress",
+      "owner": "",
+      "evidence": "docs/DEMO_SCRIPT.md; docs/RELEASE_STATUS.md; docs/submission/video/ChainLogic-candidate.mp4",
+      "notes": "Skenari 1:55 dhe pyetjet e jurisë tregojnë rrjedhën, kufirin e zinxhirit lokal dhe pilotin e propozuar. Prova nga të dy anëtarët dhe formati i pjesëmarrjes mbeten për konfirmim.",
+      "updatedAt": "2026-11-29"
+    }
+  ],
+  "strategy": {
+    "promise": "A është ky dokument pikërisht versioni që u dorëzua?",
+    "description": "Integriteti i dokumentacionit të OJQ-ve, i kontrollueshëm nga auditori kundrejt një dëftese të ruajtur.",
+    "threat": "Pas dorëzimit, dikush zëvendëson skedarin ose referencën e versionit dhe përpiqet ta paraqesë si të pandryshuar.",
+    "differentiation": "Jo thjesht QR me shenjën “Verified”: një version i fiksuar, një skedar i kontrolluar dhe një provë e riprodhueshme jashtë UI-së.",
+    "user": "Operatori i OJQ-së dorëzon; auditori/donatori kontrollon. Nevoja konkrete ende duhet validuar me ta.",
+    "buyer": "Hipotezë: organizata ose financuesi që mbulon kontrollin e dokumentacionit. Përdoruesi dhe blerësi mund të jenë persona të ndryshëm.",
+    "alternative": "Në bisedat e para zbulohet nëse përdoren email, shared drive, dokumente të nënshkruara apo sisteme të tjera. Nuk pretendojmë se i kemi studiuar proceset e tyre.",
+    "registryValue": "Arsyetim i planit: hash-i i ruajtur nga auditori tashmë zbulon ndryshimin. Registry shton një referencë versioni të kontrollueshme përtej databazës së aplikacionit. Vlera shtesë duhet demonstruar, jo presupozuar.",
+    "assumptions": [
+      "PoC me përdorues të parapërgatitur, jo onboarding enterprise.",
+      "Të dhëna sintetike; pa shërbime me pagesë pa miratim.",
+      "Ndarja A/B është propozim pune, jo pohim mbi aftësitë e Enisit ose Gramozit.",
+      "Datat e fazave janë objektiva të brendshme; nuk janë premtime kohëzgjatjeje."
+    ],
+    "must": [
+      "Integrim real Compellio dhe dy kontrolle të përputhjes: skedar/manifest/on-chain.",
+      "Dëftesë e fiksuar që mbahet nga auditori; v1 nuk humbet pas v2.",
+      "Dy role me leje reale, ruajtje private dhe rezultate të qarta.",
+      "Verifikues jashtë UI-së, teste negative, instalim i riprodhueshëm.",
+      "Raport, repository, video dhe rrugë adoptimi të mbështetur."
+    ],
+    "extras": [
+      "Një provë në testnet publik — objektiv i rëndësishëm për pretendimin e pavarësisë; jo kusht zyrtar i garës.",
+      "Përmirësime të lexueshmërisë nga përdoruesi, preview i kufizuar ose gjuhë e dytë vetëm pas bërthamës."
+    ],
+    "excluded": [
+      "Kontabilitet, menaxhim grantesh, pagesa, chat dhe akademi.",
+      "AI/OCR për zbulim mashtrimi; garanci për vërtetësinë e faturës.",
+      "Blockchain i ri, smart contract i personalizuar, microservices, BCBCTI pa nevojë.",
+      "Administrim shumë-organizativ, aplikacion mobil dhe certifikim ligjor."
+    ],
+    "cuts": [
+      {
+        "when": "Nëse më 29 nëntor prova teknike nuk kalon",
+        "action": "Ndal zbukurimin e UI-së; izolo Registry + një fixture. Hiq preview, kamera dhe personalizime. Mos zëvendëso provën me mock."
+      },
+      {
+        "when": "Nëse më 3 dhjetor rrjedha nuk është e plotë",
+        "action": "Mbaj një projekt, dy llogari dhe një dokument kryesor. Asnjë modul i ri."
+      },
+      {
+        "when": "Nëse më 7 dhjetor nuk ka pilot",
+        "action": "Dorëzo kontaktet, feedback-un që ekziston dhe planin e pilotit si plan. Mos shpik validim; puna teknike vazhdon."
+      },
+      {
+        "when": "Nëse testnet-i s’është provuar",
+        "action": "Ruaj CLI-në dhe demonstrimin lokal; kufizo shprehimisht pretendimin e pavarësisë. Nuk e quajmë provë publike."
+      },
+      {
+        "when": "Pas 10 dhjetorit",
+        "action": "Vetëm rregullime, dokumentim dhe dorëzim. Hash-i i skedarit, versioni fiks, lejet dhe testet nuk hiqen."
+      }
+    ]
+  },
+  "flow": [
+    {
+      "title": "Ngarko",
+      "who": "Operatori",
+      "text": "Skedar privat; llogaritet gjurma e bytes."
+    },
+    {
+      "title": "Regjistro",
+      "who": "Registry",
+      "text": "Manifesti lidhet me provën e versionit."
+    },
+    {
+      "title": "Dorëzo",
+      "who": "Operatori → auditori",
+      "text": "Auditori ruan dëftesën me TAR/chain/version."
+    },
+    {
+      "title": "Kontrollo",
+      "who": "Auditori",
+      "text": "Skedari dhe manifesti krahasohen me provën."
+    },
+    {
+      "title": "Shpjego",
+      "who": "Produkti",
+      "text": "Përputhet / Nuk përputhet / Nuk verifikohet."
+    }
+  ],
+  "roles": [
+    {
+      "role": "Operatori i OJQ-së",
+      "allowed": "Ngarkon dhe regjistron versione në projektin e vet; ndan dëftesën.",
+      "denied": "Nuk rishkruan v1 dhe nuk lexon projektin e pacaktuar."
+    },
+    {
+      "role": "Auditori / donatori",
+      "allowed": "Lexon projektin e caktuar; ruan dëftesën; kontrollon kopjen e skedarit.",
+      "denied": "Nuk regjistron versione; nuk merr dokumente të tjera me ndërrim ID-je."
+    },
+    {
+      "role": "Pa autorizim",
+      "allowed": "Mund të shohë vetëm hyrjen ose mesazh të përgjithshëm.",
+      "denied": "QR-ja nuk i jep dokument, metadata private apo leje shkrimi."
+    }
+  ],
+  "technical": {
+    "stack": "Mbaj stack-un real kur është i përshtatshëm. Në mungesë të tij: një aplikacion TypeScript/Node.js, SQLite dhe storage privat në një server, pranë Registry-t në Docker. Jo backend më vete për hartën.",
+    "identity": "Dy role dhe caktime projektesh të parapërgatitura. Autentikim standard i framework-ut/bibliotekës së mirëmbajtur; versionet verifikohen në CL2-01. Asnjë sistem identiteti i shpikur.",
+    "contract": "File bytes → SHA-256 → manifest minimal. Payload i versionit → JCS → SHA-256 → krahasim me checksum në kontratë. Versioni/API real kontrollohen në CL2-04.",
+    "privacy": "Skedarët dhe identitetet ruhen privatisht. Manifesti përdor ID opake dhe minimumin e domosdoshëm. Off-chain nuk do të thotë automatikisht privat; Registry dhe storage mbrohen.",
+    "trust": [
+      "Dëftesa duhet marrë nga burim i njohur para manipulimit dhe mbajtur jashtë serverit.",
+      "Wallet-i i platformës nuk certifikon identitetin juridik të OJQ-së.",
+      "Përputhja e bytes nuk provon vërtetësinë e faturës, ngjarjes ose shpenzimit.",
+      "Chain lokal nën kontrollin tonë është demonstrim mekanizmi, jo provë e pavarur publike.",
+      "Fshirja e skedarit ose mungesa e rrjetit prek disponueshmërinë; rezultati është i papërcaktuar.",
+      "Ky PoC nuk është certifikim sigurie, vulë kohore e certifikuar ose sistem gati për prodhim."
+    ]
+  },
+  "tests": [
+    {
+      "id": "T1",
+      "case": "Origjinali",
+      "expected": "Skedari dhe manifesti përputhen me versionin e dëftesës."
+    },
+    {
+      "id": "T2",
+      "case": "Ndryshim i bytes",
+      "expected": "Skedari i ndryshuar refuzohet ndaj v1; shpjegohet mospërputhja, jo “mashtrim i provuar”."
+    },
+    {
+      "id": "T3",
+      "case": "I njëjti emër dhe link",
+      "expected": "Zëvendësimi i skedarit zbulohet edhe kur emri/URL-ja mbeten njësoj."
+    },
+    {
+      "id": "T4",
+      "case": "Manifest i ndryshuar",
+      "expected": "Checksum-i i payload-it nuk përputhet me provën on-chain."
+    },
+    {
+      "id": "T5",
+      "case": "v2 e vlefshme kundrejt v1",
+      "expected": "v2 nuk kalon si dorëzimi i v1; v1 ruan provën dhe leximin e vet."
+    },
+    {
+      "id": "T6",
+      "case": "TAR, version ose chain tjetër",
+      "expected": "Dëftesa e ruajtur zbulon ndërrimin; nuk ndiqet verbërisht linku i ri."
+    },
+    {
+      "id": "T7",
+      "case": "Akses pa leje",
+      "expected": "Refuzohen IDOR, URL direkte, shkrimi nga auditori dhe hyrja anonime; pa sekrete në gabime."
+    },
+    {
+      "id": "T8",
+      "case": "API/RPC/skedar i paarritshëm",
+      "expected": "“Nuk mund të verifikohet”; as sukses i rremë, as akuzë manipulimi."
+    },
+    {
+      "id": "T9",
+      "case": "Klikim i dyfishtë / retry",
+      "expected": "Gjendje e kontrolluar pa dorëzime të dykuptimta; rregulli i regjistrimit serial respektohet."
+    }
+  ],
+  "demo": [
+    {
+      "time": "00–12 s",
+      "title": "Problemi",
+      "text": "Një dokument dorëzohet; çfarë ndodh nëse ndryshohet më pas?"
+    },
+    {
+      "time": "12–40 s",
+      "title": "Regjistro dhe ruaj v1",
+      "text": "Skedari → TAR → dëftesa që e ruan auditori. Pritjet reale mund të shkurtohen duke e shënuar prerjen."
+    },
+    {
+      "time": "40–65 s",
+      "title": "Prova pozitive",
+      "text": "Auditori kontrollon origjinalin; tregohet shkurt edhe kontrolli jashtë UI-së."
+    },
+    {
+      "time": "65–95 s",
+      "title": "Manipulimi",
+      "text": "Ndrysho skedarin në të njëjtën adresë. Dëftesa e ruajtur zbulon mospërputhjen."
+    },
+    {
+      "time": "95–110 s",
+      "title": "Versioni nuk humbet",
+      "text": "v2 është e dallueshme; nuk zëvendëson në heshtje v1."
+    },
+    {
+      "time": "110–120 s",
+      "title": "Adoptimi dhe kufiri",
+      "text": "Përdoruesi/feedback-u real ose hipoteza e deklaruar. Provojmë integritet, jo vërtetësinë e shpenzimit."
+    }
+  ],
+  "questions": [
+    {
+      "q": "Pse jo vetëm një hash ose shared drive?",
+      "a": "Një hash i ruajtur nga auditori zbulon ndryshimin. Ne duhet të provojmë vlerën shtesë të referencës së versionit jashtë databazës dhe kontrollit nga palë të tjera. Pa këtë nevojë, blockchain mund të mos justifikohet."
+    },
+    {
+      "q": "Çka nëse fatura ishte e rreme nga fillimi?",
+      "a": "Integriteti mund të kalojë. Ne nuk vërtetojmë shpenzimin; ky kufi është pjesë e produktit dhe raportit."
+    },
+    {
+      "q": "Çka nëse zëvendësohet QR-ja?",
+      "a": "Referenca e re krahasohet me dëftesën që auditori e ka ruajtur më herët. Pa një referencë të besuar fillestare nuk premtojmë zbulim universal."
+    },
+    {
+      "q": "Çka nëse administratori kontrollon serverin?",
+      "a": "Nuk premtojmë konfidencialitet ndaj operatorit të host-it. Synojmë zbulimin e ndryshimit kundrejt dëftesës dhe provës jashtë databazës; chain lokal nuk mjafton për pavarësi publike."
+    },
+    {
+      "q": "Çka ndodh kur Registry ose RPC bie?",
+      "a": "Rezultat i papërcaktuar dhe mundësi riprovimi. Pa përgjigje nuk e shfaqim dokumentin si të vlefshëm."
+    },
+    {
+      "q": "Kush e përdor dhe kush paguan?",
+      "a": "Përgjigjja vjen nga CL2-02/13/15. Në mungesë provash, e quajmë hipotezë dhe përshkruajmë si do ta testojmë."
+    },
+    {
+      "q": "A është gati për klientë realë?",
+      "a": "Vetëm nëse është provuar në kushtet përkatëse. Për këtë garë dorëzojmë PoC me kufij; nuk pretendojmë certifikim apo gatishmëri prodhimi."
+    }
+  ],
+  "requirements": [
+    {
+      "label": "Registry API real + problem besimi",
+      "detail": "Detyrim teknik",
+      "tasks": [
+        "CL2-04",
+        "CL2-05",
+        "CL2-09",
+        "CL2-12"
+      ],
+      "source": "S1"
+    },
+    {
+      "label": "Raport deri në 4 faqe",
+      "detail": "Në shabllonin zyrtar",
+      "tasks": [
+        "CL2-16"
+      ],
+      "source": "S1"
+    },
+    {
+      "label": "Repository i aksesueshëm",
+      "detail": "Publik ose me akses për Compellio",
+      "tasks": [
+        "CL2-18"
+      ],
+      "source": "S1"
+    },
+    {
+      "label": "Video demonstrimi 2 minuta",
+      "detail": "PoC funksional",
+      "tasks": [
+        "CL2-17"
+      ],
+      "source": "S1"
+    },
+    {
+      "label": "70% funksionalitet / 30% adoptim",
+      "detail": "Pesha zyrtare, jo pikëzim nga harta",
+      "tasks": [
+        "CL2-12",
+        "CL2-15"
+      ],
+      "source": "S1"
+    },
+    {
+      "label": "13 dhjetor 2026 · 23:59 CET",
+      "detail": "Synimi i brendshëm: 12 dhjetor",
+      "tasks": [
+        "CL2-19",
+        "CL2-20"
+      ],
+      "source": "S1"
+    }
+  ],
+  "changes": {
+    "kept": "Integriteti i skedarit, versionet, lejet, testet dhe kërkesat zyrtare.",
+    "merged": "46 detyrat e vjetra u riorganizuan në 21 rezultate; hapat e vegjël janë brenda kartave.",
+    "removed": "Shtatë pamjet, formulari i kontrolluesit për çdo detyrë, fushat e agjentëve dhe puna pas garës si detyra aktive.",
+    "added": "Një demonstrim qendror, dy rrjedha paralele, prova jashtë UI-së, prerje të shtrirjes sipas datave dhe kopjim i detyrës për AI.",
+    "legacy": "CL-044–046 janë jashtë garës. ID-të e reja CL2 shmangin ngatërrimin. Statuset e vjetra nuk u transferuan si progres i vërtetuar."
+  },
+  "firstActions": [
+    "CL2-01",
+    "CL2-04",
+    "CL2-02"
+  ],
+  "technicalSpine": [
+    "CL2-01",
+    "CL2-04",
+    "CL2-05",
+    "CL2-06",
+    "CL2-08",
+    "CL2-09",
+    "CL2-12",
+    "CL2-14",
+    "CL2-18",
+    "CL2-19",
+    "CL2-20"
+  ]
+}

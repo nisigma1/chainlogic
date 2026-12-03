@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="sq">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="color-scheme" content="light">
+ <title>ChainLogic</title>
+ <link rel="stylesheet" href="/styles.css">
+ <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+ <div class="topbar-inner">
+  <div class="workspace-context">
+   <a href="/" class="brand" aria-label="ChainLogic kryefaqja"><span class="brand-icon" aria-hidden="true"></span><span>ChainLogic</span></a>
+  </div>
+  <nav id="workspaceViews" class="workspace-views" aria-label="Pamjet e projektit" hidden>
+   <button id="showDocuments" type="button" aria-controls="operatorDocuments" aria-pressed="true">Dokumentet</button>
+   <button id="showVerification" type="button" aria-controls="verificationWorkspace" aria-pressed="false">Verifikimi</button>
+  </nav>
+  <div class="account">
+   <span id="accountName" hidden></span>
+   <button id="logout" class="ghost" type="button" hidden>Dil</button>
+  </div>
+ </div>
+</header>
+<div id="globalMessage" class="global-message" role="status" hidden></div>
+
+<main id="loginView" class="login-layout" hidden>
+ <section class="login-intro" aria-labelledby="loginIntro">
+  <h1 id="loginIntro">Verifikimi i raporteve të OJQ-ve</h1>
+  <p class="login-purpose">ChainLogic u mundëson financuesve dhe auditorëve të kontrollojnë nëse raporti që kanë marrë përputhet me versionin e regjistruar nga OJQ-ja.</p>
+  <dl class="roles">
+   <div><dt>Ofruesi i raportit</dt><dd>OJQ-ja regjistron raportin, dërgon dëftesën bashkë me skedarin dhe përcjell kodin veçmas.</dd></div>
+   <div><dt>Financuesi ose auditori</dt><dd>Përdor dëftesën dhe kodin për ta krahasuar skedarin e marrë me versionin e regjistruar.</dd></div>
+  </dl>
+ </section>
+ <form id="loginForm" class="login-card">
+  <h2>Hyr në ChainLogic</h2>
+  <label for="email">Emaili</label>
+  <input id="email" type="email" autocomplete="username" required>
+  <label for="password">Fjalëkalimi</label>
+  <div class="password-field">
+   <input id="password" type="password" autocomplete="current-password" required>
+   <button id="togglePassword" type="button" class="quiet" aria-controls="password">Shfaq</button>
+  </div>
+  <p id="loginError" class="error" role="alert"></p>
+  <button class="primary full" type="submit">Hyr në projekt</button>
+ </form>
+</main>
+
+<main id="workspace" class="workspace" hidden>
+ <header class="workspace-heading">
+  <div>
+   <p id="projectName" class="project-name" hidden></p>
+   <h1 id="workspaceHeading" tabindex="-1"></h1>
+   <p id="workspaceIntro"></p>
+  </div>
+  <button id="openRegistration" class="primary" type="button" hidden><span aria-hidden="true">+</span> Regjistro dokument</button>
+ </header>
+
+ <section class="purpose-panel" aria-labelledby="purposeHeading">
+  <div>
+   <h2 id="purposeHeading">Verifikimi i versionit të dorëzuar</h2>
+   <p>Çdo raport i regjistruar ka një dëftesë për versionin e tij. Me dëftesën dhe kodin e marrë veçmas, financuesi ose auditori kontrollon nëse skedari që ka marrë përputhet me atë version.</p>
+  </div>
+  <div class="purpose-example">
+   <h3>Shembull verifikimi</h3>
+   <dl>
+    <div><dt>Raporti i regjistruar</dt><dd>100 €</dd></div>
+    <div><dt>Kopja e marrë</dt><dd>900 €</dd></div>
+   </dl>
+   <p><strong>Nuk përputhet.</strong> Përmbajtja ka ndryshuar, edhe nëse emri i skedarit është i njëjtë.</p>
+  </div>
+ </section>
+
+ <section id="operatorDocuments" class="panel documents" aria-labelledby="documentsHeading" hidden>
+  <div class="section-head">
+   <div><h2 id="documentsHeading">Raportet dhe versionet</h2><p id="documentsCount" class="small muted"></p></div>
+   <button id="refreshDocuments" class="ghost" type="button">Rifresko</button>
+  </div>
+  <div class="document-filters">
+   <div id="documentProjectField"><label for="documentProject">Projekti</label><select id="documentProject"></select></div>
+   <div class="document-search"><label for="documentSearch">Kërko dokument</label><input id="documentSearch" type="search" placeholder="Titulli, emri i skedarit ose ID-ja"></div>
+  </div>
+  <p id="documentsStatus" class="document-status" role="status"></p>
+  <button id="resumeRegistration" class="ghost" type="button" hidden>Kontrollo regjistrimin e fundit në këtë projekt</button>
+  <ul id="documentsList" class="document-list"></ul>
+ </section>
+
+ <section id="verificationWorkspace" aria-label="Verifikimi i dokumentit" hidden>
+  <div id="linkedVersion" class="linked-version" hidden>
+   <div><strong id="linkedVersionLabel"></strong><p class="small muted">Përdor dëftesën e këtij versioni dhe kodin që more veçmas.</p></div>
+   <a class="quiet" href="/">Hiqe lidhjen</a>
+  </div>
+  <section id="verificationResult" tabindex="-1" class="panel result" aria-label="Rezultati i verifikimit" aria-live="polite" hidden></section>
+  <form id="verifyForm" novalidate>
+   <div class="verification-grid">
+    <section id="referencePanel" class="step-panel" aria-labelledby="referenceHeading">
+     <div class="step-head">
+      <span class="step-number" aria-hidden="true">1</span>
+      <h2 id="referenceHeading">Vendos dëftesën dhe kodin</h2>
+     </div>
+     <div id="referenceInputs">
+      <p class="muted">Dëftesa është skedari që tregon cilin version të raportit dorëzoi OJQ-ja.</p>
+      <div class="file-picker">
+       <label for="receiptInput" class="ghost">Zgjidh dëftesën</label>
+       <input id="receiptInput" type="file" accept=".json,application/json" aria-describedby="receiptInputName">
+       <span id="receiptInputName" class="file-name" aria-live="polite">Asnjë dëftesë e zgjedhur</span>
+      </div>
+      <label for="trustedDigest">Kodi i konfirmimit</label>
+      <input id="trustedDigest" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Ngjit kodin këtu" aria-describedby="trustHint receiptError">
+      <p id="trustHint" class="small muted field-hint">Ngjit kodin 64-shenjësh që OJQ-ja ta dërgoi veçmas.</p>
+      <p id="receiptError" class="error" role="alert"></p>
+      <p id="receiptLoading" class="small" role="status" hidden>Po kontrollohet dëftesa…</p>
+      <button id="retryReceipt" class="ghost" type="button" hidden>Rikontrollo dëftesën</button>
+     </div>
+     <div id="acceptedReceipt" class="accepted-receipt" hidden>
+      <div role="status"><p class="small muted">Dëftesa dhe kodi u pranuan.</p><span id="acceptedRevision" class="receipt-version"></span> <strong id="acceptedDocument"></strong><p id="acceptedFilename" class="small muted"></p></div>
+      <button id="changeReference" class="quiet" type="button">Ndrysho dëftesën</button>
+     </div>
+    </section>
+    <section id="candidatePanel" class="step-panel" aria-labelledby="candidateHeading">
+     <div class="step-head">
+      <span class="step-number" aria-hidden="true">2</span>
+      <h2 id="candidateHeading">Kontrollo raportin që more</h2>
+     </div>
+     <p id="candidateWaiting" class="muted">Përfundo hapin 1 për të zgjedhur raportin.</p>
+     <div id="candidateInputs" hidden>
+      <div class="file-picker">
+       <label for="candidateInput" class="ghost">Zgjidh skedarin e raportit</label>
+       <input id="candidateInput" type="file" aria-describedby="candidateInputName" disabled>
+       <span id="candidateInputName" class="file-name" aria-live="polite">Asnjë skedar i zgjedhur</span>
+      </div>
+      <p id="verifyError" class="error" role="alert"></p>
+      <div class="verify-action">
+       <button id="verifyButton" class="primary" type="submit">Kontrollo raportin</button>
+       <span id="verifyHint" class="small muted" role="status"></span>
+      </div>
+     </div>
+    </section>
+   </div>
+  </form>
+  <p class="verification-scope">ChainLogic kontrollon skedarin. Financuesi shqyrton shpenzimet veçmas.</p>
+ </section>
+</main>
+<footer class="app-footer"><span id="modeBadge">Duke kontrolluar mjedisin</span></footer>
+
+<dialog id="registration" aria-labelledby="registrationHeading">
+ <div class="dialog-top">
+  <h2 id="registrationHeading">Regjistro dokument</h2>
+  <button id="closeRegistration" class="ghost" type="button">Mbyll</button>
+ </div>
+ <form id="registrationForm">
+  <fieldset id="registrationFields">
+   <p id="registrationContext" class="registration-context"></p>
+   <div class="file-picker">
+    <label for="registrationFile" class="ghost">Zgjidh dokumentin</label>
+    <input id="registrationFile" type="file" required accept=".pdf,.png,.jpg,.jpeg,.txt,.csv,.json" aria-describedby="registrationFileName registrationFormats registrationVersionHint">
+    <span id="registrationFileName" class="file-name" aria-live="polite">Asnjë skedar i zgjedhur</span>
+   </div>
+   <p id="registrationFormats" class="small muted field-hint">PDF, PNG, JPG, JPEG, TXT, CSV ose JSON · deri në 25 MiB.</p>
+   <div id="registrationTitleField"><label for="registrationTitle">Titulli i dokumentit</label><input id="registrationTitle" maxlength="160" required></div>
+   <div class="registration-footer">
+    <p id="registrationVersionHint" class="small muted" role="status"></p>
+    <button id="submitRegistration" class="primary" type="submit">Regjistro dokumentin</button>
+   </div>
+  </fieldset>
+  <p id="registrationError" class="error" role="alert"></p>
+ </form>
+ <div id="versionHistory" hidden>
+  <div class="history-head">
+   <div><h3 id="historyTitle"></h3><p id="historyContext" class="small muted"></p></div>
+   <button id="historyAddVersion" class="ghost" type="button" hidden>Shto version</button>
+  </div>
+  <ul id="historyVersions" class="history-versions" aria-label="Versionet për dorëzim"></ul>
+  <p id="historyStatus" class="small muted" role="status"></p>
+ </div>
+ <section id="registrationRecovery" class="recovery" aria-labelledby="recoveryTitle" hidden>
+  <h3 id="recoveryTitle" tabindex="-1">Gjendja e regjistrimit</h3>
+  <p id="recoveryStatus" role="status"></p>
+  <button id="recheckRegistration" class="ghost" type="button">Kontrollo gjendjen</button>
+ </section>
+ <section id="registrationDelivery" class="delivery" aria-labelledby="registrationStatus" hidden>
+  <div class="delivery-confirmation">
+   <div class="status-symbol" aria-hidden="true">✓</div>
+   <div><h3 id="registrationStatus" tabindex="-1"></h3><p id="deliveryFile" class="small muted"></p></div>
+  </div>
+  <div class="handover-grid">
+   <section>
+    <h4>Dërgo raportin dhe dëftesën</h4>
+    <p class="small muted">Dërgoji bashkë. Dëftesa i tregon marrësit cilin version të kontrollojë.</p>
+    <div class="detail-actions"><a id="downloadReceipt" class="primary">Ruaj dëftesën</a><a id="downloadRegisteredFile" class="quiet">Shkarko dokumentin</a></div>
+   </section>
+   <section>
+    <h4>Dërgo kodin veçmas</h4>
+    <p class="small muted">Jepja marrësit përmes një kanali të besuar, për shembull në një telefonatë.</p>
+    <div class="detail-actions"><button id="copyIssuedDigest" class="ghost" type="button">Kopjo kodin e konfirmimit</button></div>
+    <p id="issuedDigestStatus" class="small" role="status"></p>
+    <details class="proof-details"><summary>Shfaq kodin</summary><input id="issuedDigest" aria-label="Kodi i konfirmimit" readonly></details>
+   </section>
+  </div>
+  <details id="deliveryReference" class="proof-details delivery-reference">
+   <summary>Lidhja dhe QR-ja e versionit</summary>
+   <div class="version-link-content">
+    <canvas id="versionQr" role="img" aria-label="QR për lidhjen e versionit"></canvas>
+    <div><p class="small muted">Hape në këtë instalim me llogari të autorizuar. Për kontroll duhen dëftesa dhe kodi që dërgohet veçmas.</p>
+     <a id="versionLink" class="ghost" target="_blank" rel="noopener">Hap referencën</a>
+    </div>
+   </div>
+  </details>
+ </section>
+</dialog>
+<noscript>ChainLogic kërkon JavaScript për hyrjen dhe verifikimin.</noscript>
+</body>
+</html>

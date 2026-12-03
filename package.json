@@ -1,0 +1,28 @@
+{
+  "name": "chainlogic",
+  "version": "0.3.1-local.1",
+  "private": true,
+  "type": "module",
+  "description": "Local NGO project document integrity checks with pinned version receipts, SQLite and a Compellio Registry adapter.",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && npm run test:compiled",
+    "test:report": "node --test --test-reporter=junit tests/*.test.mjs",
+    "demo:local": "node tools/demo-local.mjs",
+    "verify": "node dist/cli.js",
+    "smoke:live": "node tools/live-smoke.mjs",
+    "start": "node dist/main.js",
+    "start:live-local": "node tools/start-local-live.mjs",
+    "demo": "node tools/start-demo.mjs",
+    "test:compiled": "node --test tests/*.test.mjs",
+    "setup:test": "node tools/setup-local-test.mjs",
+    "reconcile": "node dist/reconcile.js"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/node": "25.1.0"
+  }
+}

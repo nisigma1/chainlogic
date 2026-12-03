@@ -1,0 +1,13 @@
+{
+  "mode": "live",
+  "scope": "full browser rehearsal",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": false,
+  "checks": [],
+  "browserErrors": [],
+  "startedAt": "2026-11-27T17:27:25.819365+00:00",
+  "node": "v24.13.1",
+  "documentFormat": "pdf",
+  "browser": "158.0.8127.37",
+  "logoSha256": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6"
+}

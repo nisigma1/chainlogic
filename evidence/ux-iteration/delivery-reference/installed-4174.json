@@ -1,0 +1,23 @@
+{
+  "candidate": "0.3.1-local.1+c16a11921ba904ba",
+  "sourceFingerprint": "c16a11921ba904ba9b68bf9b1c316f705a91b1f72bd44d373ca19751e3a858bb",
+  "origin": "http://127.0.0.1:4174",
+  "health": {
+    "status": "ok",
+    "environment": "live",
+    "version": "0.3.1-local.1",
+    "build": "2d876cd750aadb93fe62bf438e00229caf291c7adbe5ab67a74be6cc644903a9",
+    "instance": "28750fb85e497f7b5134a994ddaf3144cdba615bd715df92a215e73d5e9fed56"
+  },
+  "manifestFiles": 88,
+  "served": {
+    "index.html": "6e27bf9db0f68d25aeda68ec8e2bcb2b7cb8ad3c81cff453b427fe53f35c2868",
+    "app.js": "adec045aebbc21ceeac37df2b355332f407b733baf16c8afbd4a6a3ad517973f",
+    "styles.css": "edaee436140a8e9e6cbb7c1727762caaf014e6a45c21478e3fdc63541812b727",
+    "chainlogic-logo.png": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6"
+  },
+  "directory": ".local/stabilization-demo",
+  "observedAt": "2026-11-29T19:10:38.638Z",
+  "listenerPid": 21752,
+  "reusedExistingProcess": true
+}

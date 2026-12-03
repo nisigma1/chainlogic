@@ -1,0 +1,39 @@
+{
+  "observed": "2026-11-26",
+  "release": "v0.0.7",
+  "upstreamDigest": "sha256:2ee35cf70ae2cfcec7a6b9350a32689fd66bcdacd194795902160be63cb78417",
+  "registry": {
+    "tarId": "urn:tar:eip155.31337:0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "version": 1,
+    "manifest": {
+      "schemaVersion": 1,
+      "documentId": "195d92d4-0869-4841-8ee8-f4bc7cbee12c",
+      "revision": 1,
+      "fileSha256": "cd28dc024e1b58cfef182838e29e4d4ddfae246a8dddae3077d79cca5abe95f4",
+      "fileSize": 200
+    },
+    "checksum": "0x510f5368f80527c31a2db32479bc265bb94cb808e6072e62ee002ce7c12e83ee"
+  },
+  "afterFailedUpdate": {
+    "rpcErrorLoggedByRegistry": "invalid string length: eth_estimateGas",
+    "outcome": "unconfirmed",
+    "pinnedError": "http_404",
+    "contractVersions": 1,
+    "unchangedV1": {
+      "status": "verified",
+      "code": "file_matches_pinned_version",
+      "scope": "registered-byte-integrity-only",
+      "proof": {
+        "tarId": "urn:tar:eip155.31337:0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "chainId": "31337",
+        "contract": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+        "version": 1,
+        "contractVersion": 0,
+        "checksum": "0x510f5368f80527c31a2db32479bc265bb94cb808e6072e62ee002ce7c12e83ee",
+        "blockNumber": "1",
+        "blockHash": "0x8c9c35c7618cf336f30ac8781cd98ce5e15978bcc71a18f0e8934e57fea9bea5"
+      }
+    },
+    "unprefixedLookupHttpStatus": 404
+  }
+}

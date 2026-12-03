@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: File digest rejects a final symlink to a regular file
+ok 1 - File digest rejects a final symlink to a regular file
+  ---
+  duration_ms: 18.234266
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 228.696894
