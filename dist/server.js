@@ -78,11 +78,17 @@ function linkedVersion(params) {
     return { documentId: match[1], revision: Number(match[2]) };
 }
 function derive(password, salt) { return new Promise((resolve, reject) => scrypt(password, salt, 64, { N: 32768, r: 8, p: 1, maxmem: 64 * 1024 * 1024 }, (error, key) => error ? reject(error) : resolve(key))); }
-export function createApp(store, backend, localAnvil = false) {
+export function createApp(store, backend, localAnvil = false, publicOrigin) {
+    if (publicOrigin !== undefined) {
+        const parsed = URL.parse(publicOrigin);
+        if (!parsed || parsed.protocol !== 'https:' || parsed.origin !== publicOrigin)
+            fail('invalid_public_origin');
+    }
     const service = new DocumentService(store, backend);
     const build = localBuildId();
     let origin = '';
     let inflight = 0;
+    const secureCookie = publicOrigin ? '; Secure' : '';
     const loginLimits = new Map();
     const dummySalt = randomBytes(32).toString('hex');
     const dummyHash = randomBytes(64);
@@ -195,7 +201,7 @@ export function createApp(store, backend, localAnvil = false) {
                 store.db.prepare('DELETE FROM sessions WHERE id=(SELECT id FROM sessions WHERE user_id=? ORDER BY expires_at LIMIT 1)').run(u.id);
             const t = randomBytes(32).toString('hex'), csrf = randomBytes(32).toString('hex');
             store.db.prepare('INSERT INTO sessions VALUES (?,?,?,?)').run(sha256(t), u.id, csrf, Date.now() + TTL);
-            res.setHeader('set-cookie', `${SESSION_COOKIE}=${t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${TTL / 1000}`);
+            res.setHeader('set-cookie', `${SESSION_COOKIE}=${t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${TTL / 1000}${secureCookie}`);
             json(res, 200, { ok: true });
             return;
         }
@@ -206,7 +212,7 @@ export function createApp(store, backend, localAnvil = false) {
             fail('csrf_rejected');
         if (path === '/api/logout' && method === 'POST') {
             store.db.prepare('DELETE FROM sessions WHERE id=?').run(s.id);
-            res.setHeader('set-cookie', `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`);
+            res.setHeader('set-cookie', `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secureCookie}`);
             req.resume();
             json(res, 200, { ok: true });
             return;
@@ -323,6 +329,6 @@ export function createApp(store, backend, localAnvil = false) {
         fail('not_found');
     }
     return { server, service, async listen(port = 0) { await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', () => { server.removeListener('error', reject); resolve(); }); }); const address = server.address(); if (!address || typeof address === 'string')
-            fail('listen_failed'); origin = `http://127.0.0.1:${address.port}`; return origin; }, async close() { await new Promise((resolve, reject) => { server.close(e => e ? reject(e) : resolve()); server.closeIdleConnections(); }); } };
+            fail('listen_failed'); const loopback = `http://127.0.0.1:${address.port}`; origin = publicOrigin ?? loopback; return loopback; }, async close() { await new Promise((resolve, reject) => { server.close(e => e ? reject(e) : resolve()); server.closeIdleConnections(); }); } };
 }
 //# sourceMappingURL=server.js.map

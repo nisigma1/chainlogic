@@ -51,10 +51,15 @@ function linkedVersion(params:URLSearchParams) {
  return {documentId:match[1]!,revision:Number(match[2])};
 }
 function derive(password:string,salt:string):Promise<Buffer>{return new Promise((resolve,reject)=>scrypt(password,salt,64,{N:32768,r:8,p:1,maxmem:64*1024*1024},(error,key)=>error?reject(error):resolve(key)));}
-export function createApp(store:Store,backend:Backend,localAnvil=false){
+export function createApp(store:Store,backend:Backend,localAnvil=false,publicOrigin?:string){
+ if(publicOrigin!==undefined){
+  const parsed=URL.parse(publicOrigin);
+  if(!parsed||parsed.protocol!=='https:'||parsed.origin!==publicOrigin)fail('invalid_public_origin');
+ }
  const service=new DocumentService(store,backend);
  const build=localBuildId();
  let origin='';let inflight=0;
+ const secureCookie=publicOrigin?'; Secure':'';
  const loginLimits=new Map<string,{count:number;until:number}>();
  const dummySalt=randomBytes(32).toString('hex');const dummyHash=randomBytes(64);
  const session=(req:IncomingMessage):Session|undefined=>{const t=token(req);return t?store.session(sha256(t)):undefined;};
@@ -109,14 +114,14 @@ export function createApp(store:Store,backend:Backend,localAnvil=false){
    if(Number(count?.n)>=10)store.db.prepare('DELETE FROM sessions WHERE id=(SELECT id FROM sessions WHERE user_id=? ORDER BY expires_at LIMIT 1)').run(u.id);
    const t=randomBytes(32).toString('hex'),csrf=randomBytes(32).toString('hex');
    store.db.prepare('INSERT INTO sessions VALUES (?,?,?,?)').run(sha256(t),u.id,csrf,Date.now()+TTL);
-   res.setHeader('set-cookie',`${SESSION_COOKIE}=${t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${TTL/1000}`);
+   res.setHeader('set-cookie',`${SESSION_COOKIE}=${t}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${TTL/1000}${secureCookie}`);
    json(res,200,{ok:true});return;
   }
   if(!path.startsWith('/api/'))fail('not_found');
   const s=auth(req);
   if(method==='POST'&&header(req,'x-csrf-token')!==s.csrf)fail('csrf_rejected');
   if(path==='/api/logout'&&method==='POST'){
-   store.db.prepare('DELETE FROM sessions WHERE id=?').run(s.id);res.setHeader('set-cookie',`${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`);req.resume();json(res,200,{ok:true});return;
+   store.db.prepare('DELETE FROM sessions WHERE id=?').run(s.id);res.setHeader('set-cookie',`${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secureCookie}`);req.resume();json(res,200,{ok:true});return;
   }
   let m:RegExpExecArray|null;
   if((m=/^\/api\/projects\/([^/]+)\/registration$/.exec(path))&&method==='GET'){
@@ -196,5 +201,5 @@ export function createApp(store:Store,backend:Backend,localAnvil=false){
   }
   fail('not_found');
  }
- return {server,service,async listen(port=0){await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',()=>{server.removeListener('error',reject);resolve();});});const address=server.address();if(!address||typeof address==='string')fail('listen_failed');origin=`http://127.0.0.1:${address.port}`;return origin;},async close(){await new Promise<void>((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeIdleConnections();});}};
+ return {server,service,async listen(port=0){await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',()=>{server.removeListener('error',reject);resolve();});});const address=server.address();if(!address||typeof address==='string')fail('listen_failed');const loopback=`http://127.0.0.1:${address.port}`;origin=publicOrigin??loopback;return loopback;},async close(){await new Promise<void>((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeIdleConnections();});}};
 }

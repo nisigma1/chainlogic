@@ -32,6 +32,33 @@ async function fixture(t,http=false){
 }
 const code=(s)=>e=>e.code===s;
 
+test('the HTTPS trial uses its configured origin and secure session cookies',async t=>{
+ const f=await fixture(t);
+ const publicOrigin='https://trial.example.test';
+ const publicHost=new URL(publicOrigin).host;
+ const app=createApp(f.store,f.backend,false,publicOrigin);
+ const loopback=await app.listen();
+ t.after(()=>app.close());
+ const send=(path,method,headers,body)=>new Promise((resolve,reject)=>{
+  const req=httpRequest(loopback+path,{method,headers},res=>{
+   let text='';res.setEncoding('utf8');res.on('data',chunk=>{text+=chunk;});
+   res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body:JSON.parse(text)}));
+  });
+  req.on('error',reject);req.end(body);
+ });
+ const login=await send('/api/login','POST',{host:publicHost,origin:publicOrigin,'content-type':'application/json'},JSON.stringify({email:'op@example.test',password}));
+ assert.equal(login.status,200);
+ assert.match(login.headers['set-cookie'][0],/; Secure$/);
+ const cookie=login.headers['set-cookie'][0].split(';')[0];
+ const session=await send('/api/session','GET',{host:publicHost,cookie});
+ assert.equal(session.body.authenticated,true);
+ const logout=await send('/api/logout','POST',{host:publicHost,origin:publicOrigin,cookie,'x-csrf-token':session.body.csrf});
+ assert.equal(logout.status,200);
+ assert.match(logout.headers['set-cookie'][0],/Max-Age=0; Secure$/);
+ assert.equal((await send('/api/health','GET',{})).body.error,'host_rejected');
+ assert.throws(()=>createApp(f.store,f.backend,false,'http://trial.example.test'),code('invalid_public_origin'));
+});
+
 test('service: original verified, mutation mismatch, proof failure unavailable',async t=>{
  const f=await fixture(t);const r=await f.upload();assert.equal(r.status,'confirmed');
  assert.equal((await f.service.verify(f.auditor,r.export,file)).status,'verified');
