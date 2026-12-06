@@ -62,7 +62,9 @@ async function api(path,options={}){
   $('accountName').hidden=true;
   $('projectName').hidden=true;
   $('workspace').hidden=true;
+  $('workspaceViews').hidden=true;
   $('logout').hidden=true;
+  $('guestNavigation').hidden=false;
   $('loginView').hidden=false;
   $('loginError').textContent=errors.authentication_required;
   $('email').focus();
@@ -174,8 +176,8 @@ function showWorkspaceView(documents){
  $('showVerification').setAttribute('aria-pressed',String(!documents));
  $('workspaceHeading').textContent=documents?'Raportet e OJQ-së':'Kontrollo një raport të dorëzuar';
  $('workspaceIntro').textContent=documents
-  ?'Regjistro skedarin që do të dërgosh ose gjej dëftesën e një raporti të regjistruar.'
-  :'Shih nëse kopja jote përputhet me versionin që dorëzoi OJQ-ja.';
+  ?'Regjistro një raport ose hap një version të mëparshëm për të marrë dëftesën e tij.'
+  :'Përdor dëftesën dhe kodin që more veçmas për të kontrolluar skedarin.';
 }
 $('showDocuments').addEventListener('click',()=>showWorkspaceView(operatorProjects().length>0));
 $('showVerification').addEventListener('click',()=>showWorkspaceView(false));
@@ -183,6 +185,7 @@ async function session(){
  state.session=await api('/api/session');
  const active=state.session.authenticated;
  $('modeBadge').textContent=state.session.environment==='demo'?'DEMO · SIMULATOR':state.session.localAnvil?'Compellio · Anvil lokal':'Compellio · Blockchain lokal';
+ $('guestNavigation').hidden=active;
  $('loginView').hidden=active;
  $('workspace').hidden=!active;
  $('logout').hidden=!active;
@@ -615,6 +618,28 @@ $('togglePassword').addEventListener('click',()=>{
  $('password').type=show?'text':'password';
  $('togglePassword').textContent=show?'Fshih':'Shfaq';
 });
+
+const sampleForm=$('shembull');
+const sampleResult=$('sampleResult');
+sampleForm.addEventListener('change',()=>{
+ sampleResult.hidden=true;
+ sampleResult.replaceChildren();
+});
+sampleForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ const selection=new FormData(sampleForm).get('copy');
+ const registered='Raporti i OJQ-së\nShuma: 100 EUR\n';
+ const copy=selection==='original'?registered:registered.replace('100 EUR','900 EUR');
+ const matches=copy===registered;
+ sampleResult.dataset.match=String(matches);
+ const title=node('strong',matches?'Përputhet':'Nuk përputhet');
+ const description=node('span',matches
+  ?'Kopja përputhet me raportin e regjistruar si v1.'
+  :'Shuma ka ndryshuar në 900 €, edhe pse emri mbetet raporti.pdf.');
+ sampleResult.hidden=false;
+ sampleResult.replaceChildren(title,description);
+});
+
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const submit=e.submitter;
@@ -627,7 +652,7 @@ $('loginForm').addEventListener('submit',async e=>{
   $('togglePassword').textContent='Shfaq';
   await session();
   $('globalMessage').hidden=true;
-  $('workspaceHeading').focus({preventScroll:true});
+  $('workspaceHeading').focus();
  }catch(err){$('loginError').textContent=errorText(err);}
  finally{submit.disabled=false;}
 });
@@ -675,4 +700,4 @@ $('verifyForm').addEventListener('submit',async event=>{
  }
 });
 updateVerification();
-void session().catch(e=>{notify(errorText(e),true);$('loginView').hidden=false;});
+void session().catch(e=>{notify(errorText(e),true);$('guestNavigation').hidden=false;$('loginView').hidden=false;});

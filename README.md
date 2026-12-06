@@ -6,7 +6,7 @@ Enis Qetaj dhe Gramoz Shala · BlockJump Kosovo, Challenge 3 · v0.3.1-local.1
 
 ChainLogic ndihmon financuesin të kontrollojë nëse kopja e raportit përputhet me versionin që dorëzoi OJQ-ja. Operatori regjistron raportin dhe ia përcjell auditorit me dëftesën dhe kodin e konfirmimit të marrë veçmas. Auditori mund ta kontrollojë v1 edhe pasi OJQ-ja regjistron v2.
 
-[Prova online me llogari testuese](https://chainlogic.vip/) · [Demonstrimi me dy role](#demonstrimi-me-dy-role) · [Rezultatet në GitHub](https://github.com/nisigma1/chainlogic/actions/workflows/ci.yml?query=branch%3Amain) · [Provat e integrimit dhe kufizimet](docs/RELEASE_STATUS.md)
+[Provo shembullin pa llogari](https://chainlogic.vip/#shembull) · [Hyrja në aplikacion](https://chainlogic.vip/#hyrje) · [Demonstrimi me dy role](#demonstrimi-me-dy-role) · [Rezultatet në GitHub](https://github.com/nisigma1/chainlogic/actions/workflows/ci.yml?query=branch%3Amain) · [Provat e integrimit dhe kufizimet](docs/RELEASE_STATUS.md)
 
 ## Struktura e kodit
 

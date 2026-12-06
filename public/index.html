@@ -4,7 +4,8 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="color-scheme" content="light">
- <title>ChainLogic</title>
+ <title>ChainLogic · Verifikimi i raporteve</title>
+ <meta name="description" content="Kontrollo nëse raporti që more përputhet me versionin që dorëzoi OJQ-ja.">
  <link rel="stylesheet" href="/styles.css">
  <script type="module" src="/app.js"></script>
 </head>
@@ -18,6 +19,10 @@
    <button id="showDocuments" type="button" aria-controls="operatorDocuments" aria-pressed="true">Dokumentet</button>
    <button id="showVerification" type="button" aria-controls="verificationWorkspace" aria-pressed="false">Verifikimi</button>
   </nav>
+  <nav id="guestNavigation" class="guest-nav" aria-label="ChainLogic" hidden>
+   <a class="guest-guide" href="#si-funksionon">Si funksionon</a>
+   <a class="ghost" href="#hyrje">Hyr në projekt</a>
+  </nav>
   <div class="account">
    <span id="accountName" hidden></span>
    <button id="logout" class="ghost" type="button" hidden>Dil</button>
@@ -27,26 +32,60 @@
 <div id="globalMessage" class="global-message" role="status" hidden></div>
 
 <main id="loginView" class="login-layout" hidden>
- <section class="login-intro" aria-labelledby="loginIntro">
-  <h1 id="loginIntro">Verifikimi i raporteve të OJQ-ve</h1>
-  <p class="login-purpose">ChainLogic u mundëson financuesve dhe auditorëve të kontrollojnë nëse raporti që kanë marrë përputhet me versionin e regjistruar nga OJQ-ja.</p>
-  <dl class="roles">
-   <div><dt>Ofruesi i raportit</dt><dd>OJQ-ja regjistron raportin, dërgon dëftesën bashkë me skedarin dhe përcjell kodin veçmas.</dd></div>
-   <div><dt>Financuesi ose auditori</dt><dd>Përdor dëftesën dhe kodin për ta krahasuar skedarin e marrë me versionin e regjistruar.</dd></div>
-  </dl>
- </section>
- <form id="loginForm" class="login-card">
-  <h2>Hyr në ChainLogic</h2>
-  <label for="email">Emaili</label>
-  <input id="email" type="email" autocomplete="username" required>
-  <label for="password">Fjalëkalimi</label>
-  <div class="password-field">
-   <input id="password" type="password" autocomplete="current-password" required>
-   <button id="togglePassword" type="button" class="quiet" aria-controls="password">Shfaq</button>
+ <section class="landing-hero" aria-labelledby="loginIntro">
+  <div class="landing-copy">
+   <p class="landing-audience">Për OJQ dhe financues</p>
+   <h1 id="loginIntro">A është ky raporti që dorëzoi OJQ-ja?</h1>
+   <p class="landing-lead">Me ChainLogic, financuesi kontrollon nëse skedari që mori përputhet me versionin e dorëzuar, edhe kur raporti përditësohet më vonë.</p>
+   <div class="landing-actions">
+    <a class="primary" href="#shembull">Provo shembullin</a>
+    <a class="ghost" href="#si-funksionon">Shih si funksionon</a>
+   </div>
   </div>
-  <p id="loginError" class="error" role="alert"></p>
-  <button class="primary full" type="submit">Hyr në projekt</button>
- </form>
+  <form id="shembull" class="sample-card" aria-labelledby="sampleHeading" tabindex="-1">
+   <div class="sample-heading">
+    <span class="document-icon" aria-hidden="true"></span>
+    <div><h2 id="sampleHeading">Provo një verifikim</h2><p class="small muted">Shembull me të dhëna testuese</p></div>
+   </div>
+   <dl class="sample-reference">
+    <div><dt>Raporti i regjistruar</dt><dd>raporti.pdf <span class="receipt-version">v1</span></dd></div>
+    <div class="sample-reference-amount"><dt>Shuma</dt><dd>100 €</dd></div>
+   </dl>
+   <fieldset class="sample-choices">
+    <legend>Cilën kopje do të kontrollosh?</legend>
+    <label><input type="radio" name="copy" value="original" checked> <span>Origjinali <small>100 €</small></span></label>
+    <label><input type="radio" name="copy" value="changed"> <span>Kopja e ndryshuar <small>900 €</small></span></label>
+   </fieldset>
+   <button class="primary full" type="submit">Kontrollo kopjen</button>
+   <p id="sampleResult" class="sample-result" role="status" aria-atomic="true" hidden></p>
+  </form>
+ </section>
+ <div class="landing-access">
+  <section id="si-funksionon" class="landing-workflow" aria-labelledby="workflowHeading" tabindex="-1">
+   <h2 id="workflowHeading">Nga dorëzimi te verifikimi</h2>
+   <ol class="landing-steps">
+    <li><strong>OJQ-ja regjistron raportin</strong><p>Ngarkon skedarin dhe merr dëftesën e versionit, për shembull v1.</p></li>
+    <li><strong>OJQ-ja ia dërgon financuesit</strong><p>Dërgon raportin me dëftesën. Kodin e konfirmimit e përcjell veçmas.</p></li>
+    <li><strong>Financuesi kontrollon kopjen</strong><p>Vendos dëftesën, kodin dhe skedarin. Rezultati tregon nëse skedari përputhet me atë version.</p></li>
+   </ol>
+   <p class="small muted">Përputhja tregon që skedari është i njëjtë. Financuesi i shqyrton shpenzimet veçmas.</p>
+  </section>
+  <section id="hyrje" class="panel login-card" tabindex="-1" aria-labelledby="loginHeading">
+   <form id="loginForm">
+    <h2 id="loginHeading">Hyr në ChainLogic</h2>
+    <p class="small muted">Hap hapësirën e projektit me llogarinë e operatorit ose auditorit.</p>
+    <label for="email">Emaili</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Fjalëkalimi</label>
+    <div class="password-field">
+     <input id="password" type="password" autocomplete="current-password" required>
+     <button id="togglePassword" type="button" class="quiet" aria-controls="password">Shfaq</button>
+    </div>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="primary full" type="submit">Hyr në projekt</button>
+   </form>
+  </section>
+ </div>
 </main>
 
 <main id="workspace" class="workspace" hidden>
@@ -58,21 +97,6 @@
   </div>
   <button id="openRegistration" class="primary" type="button" hidden><span aria-hidden="true">+</span> Regjistro dokument</button>
  </header>
-
- <section class="purpose-panel" aria-labelledby="purposeHeading">
-  <div>
-   <h2 id="purposeHeading">Verifikimi i versionit të dorëzuar</h2>
-   <p>Çdo raport i regjistruar ka një dëftesë për versionin e tij. Me dëftesën dhe kodin e marrë veçmas, financuesi ose auditori kontrollon nëse skedari që ka marrë përputhet me atë version.</p>
-  </div>
-  <div class="purpose-example">
-   <h3>Shembull verifikimi</h3>
-   <dl>
-    <div><dt>Raporti i regjistruar</dt><dd>100 €</dd></div>
-    <div><dt>Kopja e marrë</dt><dd>900 €</dd></div>
-   </dl>
-   <p><strong>Nuk përputhet.</strong> Përmbajtja ka ndryshuar, edhe nëse emri i skedarit është i njëjtë.</p>
-  </div>
- </section>
 
  <section id="operatorDocuments" class="panel documents" aria-labelledby="documentsHeading" hidden>
   <div class="section-head">

@@ -87,6 +87,24 @@ def run(live, video, out, restart_app, registration_only, pdf, port):
                 assert not context.request.get(url+"/api/session").json()["authenticated"]
                 expect(page.locator("#loginView")).to_be_visible()
                 if role=="operator" and not (output/"login.png").exists():
+                    sample_writes = []
+                    def sample_request(request):
+                        if request.method != "GET":
+                            sample_writes.append(request.url)
+                    page.on("request", sample_request)
+                    sample = page.locator("#shembull")
+                    result = sample.get_by_role("status")
+                    sample_button = sample.get_by_role("button", name="Kontrollo kopjen")
+                    expect(result).to_be_hidden()
+                    sample_button.press("Enter")
+                    expect(result.locator("strong")).to_have_text("Përputhet")
+                    sample.get_by_role("radio", name="Kopja e ndryshuar 900 €").check()
+                    expect(result).to_be_hidden()
+                    sample_button.click()
+                    expect(result.locator("strong")).to_have_text("Nuk përputhet")
+                    assert not sample_writes
+                    report["publicExample"] = {"original": "Përputhet", "changed": "Nuk përputhet", "writes": 0}
+                    page.remove_listener("request", sample_request)
                     page.screenshot(path=str(output/"login.png"),full_page=True)
                     page.set_viewport_size({"width":320,"height":740})
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -101,6 +119,7 @@ def run(live, video, out, restart_app, registration_only, pdf, port):
                 expect(page.locator("#password")).to_have_attribute("type","password")
                 page.get_by_role("button",name="Hyr në projekt").click()
                 expect(page.locator("#workspace")).to_be_visible()
+                expect(page.locator("#guestNavigation")).to_be_hidden()
 
             def recorder(context, page, name):
                 if not video:
