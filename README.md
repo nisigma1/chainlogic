@@ -1,8 +1,24 @@
 # ChainLogic
 
+[![Build and tests](https://github.com/nisigma1/chainlogic/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/nisigma1/chainlogic/actions/workflows/ci.yml?query=branch%3Amain)
+
 Enis Qetaj dhe Gramoz Shala · BlockJump Kosovo, Challenge 3 · v0.3.1-local.1
 
-ChainLogic i përgjigjet një pyetjeje të auditorit: a përputhet ky skedar me versionin që OJQ-ja dorëzoi? Operatori regjistron dokumentin, auditori ruan dëftesën JSON dhe kontrollon bytes e kopjes së vet. Një version i ri ka dëftesën e tij. [Gjendja e provave dhe kufizimet](docs/RELEASE_STATUS.md).
+ChainLogic ndihmon financuesin të kontrollojë nëse kopja e raportit përputhet me versionin që dorëzoi OJQ-ja. Operatori regjistron raportin dhe ia përcjell auditorit me dëftesën dhe kodin e konfirmimit të marrë veçmas. Auditori mund ta kontrollojë v1 edhe pasi OJQ-ja regjistron v2.
+
+[Prova online me llogari testuese](https://chainlogic.vip/) · [Demonstrimi me dy role](#demonstrimi-me-dy-role) · [Rezultatet në GitHub](https://github.com/nisigma1/chainlogic/actions/workflows/ci.yml?query=branch%3Amain) · [Provat e integrimit dhe kufizimet](docs/RELEASE_STATUS.md)
+
+## Struktura e kodit
+
+| Dosja | Çfarë gjen aty |
+| --- | --- |
+| [`src/`](src/) | API, autorizimi, SQLite, integrimi me Compellio dhe verifikuesi CLI. |
+| [`public/`](public/) | Ndërfaqja e operatorit dhe auditorit. |
+| [`tests/`](tests/) dhe [`fixtures/`](fixtures/) | Testet automatike dhe dokumentet sintetike për demonstrim. |
+| [`tools/`](tools/) | Nisësi lokal, receta e Registry-t dhe prova në shfletues. |
+| [`docs/`](docs/) dhe [`evidence/`](evidence/) | Udhëzimet, vendimet dhe rezultatet e provave. |
+
+`dist/` përmban JavaScript-in e kompiluar nga TypeScript. Për ndryshime në server ose në CLI, puno te `src/`.
 
 ## Nisja në Windows
 
@@ -74,6 +90,8 @@ node dist/reconcile.js DOCUMENT_ID REVISION TAR_ID
 Komanda lexon provat pa dërguar një transaksion tjetër. Kur mungon një TAR i identifikueshëm, rezultati mbetet i paqartë. Një skedar `app.lock` nga një instalim i vjetër me PID kërkon kontroll nga operatori. [Modeli i besimit dhe kufijtë](docs/SECURITY.md).
 
 ## Riprodhimi i kontrolleve
+
+GitHub Actions kompilon TypeScript-in, kontrollon sintaksën e JavaScript-it të ndërfaqes dhe ekzekuton `npm test` në Linux dhe Windows për çdo ndryshim te `main`. [Rezultatet e kontrolleve](https://github.com/nisigma1/chainlogic/actions/workflows/ci.yml?query=branch%3Amain)
 
 ```powershell
 npm.cmd ci --ignore-scripts
