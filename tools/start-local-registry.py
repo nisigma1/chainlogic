@@ -164,9 +164,9 @@ def main():
                         raise SystemExit(f"Porta {port} është e zënë nga një proces tjetër. Ai proces mbetet aktiv.") from error
         if "registry" in running:
             container = subprocess.check_output(command + ["ps", "-q", "registry"], env=env, text=True).strip()
-            image = subprocess.check_output(docker + ["inspect", "--format", "{{.Image}}", container], env=env, text=True).strip()
-            recipe_label = subprocess.check_output(docker + ["image", "inspect", "--format",
-                '{{index .Config.Labels "' + label + '"}}', image], env=env, text=True).strip()
+            # The active container retains its recipe label when an isolated build replaces the image tag.
+            recipe_label = subprocess.check_output(docker + ["container", "inspect", "--format",
+                '{{index .Config.Labels "' + label + '"}}', container], env=env, text=True).strip()
             if recipe_label != digest:
                 raise SystemExit("Registry aktiv nuk përputhet me recetën e kandidatit. Ai mbetet aktiv.")
         if args.check and not {"registry", "ethereum"} <= running:
