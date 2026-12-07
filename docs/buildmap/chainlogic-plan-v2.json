@@ -244,9 +244,9 @@
       "afterSubmission": false,
       "status": "progress",
       "owner": "",
-      "evidence": "docs/DEMO_SCRIPT.md; evidence/ux-iteration/blockjump-final/live/browser-checks.json",
-      "notes": "Skenari 1:55 dhe videoja 1:57 ndjekin regjistrimin nga ekrani, dorëzimin e dëftesës me kodin veçmas, krahasimin e dy kopjeve dhe v1 pas v2. Miratimi i ekipit mbetet i hapur.",
-      "updatedAt": "2026-12-03"
+      "evidence": "docs/DEMO_SCRIPT.md; evidence/current/competition-browser.json; evidence/current/competition-startup.json",
+      "notes": "Skenari 1:55 dhe videoja 1:57 tregojnë regjistrimin nga ekrani, dëftesën dhe kodin, kopjen e ndryshuar dhe v1 pas v2. Shembulli pa llogari krahason PDF-të me referencën v1. Miratimi i ekipit mbetet i hapur.",
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "CL2-04",
@@ -595,9 +595,9 @@
       "afterSubmission": false,
       "status": "progress",
       "owner": "",
-      "evidence": "docs/RELEASE_STATUS.md; evidence/ux-iteration/blockjump-final/backend-windows.tap; evidence/ux-iteration/blockjump-final/symlink-linux.tap; evidence/ux-iteration/blockjump-final/live/browser-checks.json",
-      "notes": "Kandidati d71041befe338f0d kaloi 114 teste në Windows, një rast veçmas në Linux dhe 16 kontrolle në Chrome me Registry/Anvil lokal. T1–T9 dhe provat e shtresave lidhen në status. Rishikimi i ekipit mbetet i hapur.",
-      "updatedAt": "2026-12-03"
+      "evidence": "docs/submission/verification.json; evidence/current/competition-linux-tests.txt; evidence/current/competition-browser.json; evidence/current/competition-stack-restart.json",
+      "notes": "Kandidati b5954e531159d52b kaloi 116 teste në Windows me një rast të anashkaluar, të 117 testet në Linux dhe 16 kontrolle në Chrome me Registry dhe Anvil të veçuar. Rinisja e kontejnerëve të provës ruajti gjendjen. Rishikimi i ekipit mbetet i hapur.",
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "CL2-13",
@@ -708,8 +708,8 @@
       "status": "done",
       "owner": "",
       "evidence": "docs/ADOPTION.md; docs/adoption/interview-kit.md",
-      "notes": "Plani i adoptimit është i shkruar. Përcakton përdoruesit, blerësin e mundshëm, çfarë prove do t’i duhej, alternativat dhe matjet e pilotit. Validimi me përdorues mbetet te CL2-02 dhe CL2-13.",
-      "updatedAt": "2026-11-27"
+      "notes": "Plani lidh ofertën me dorëzimin te auditori i përshkruar nga EJA dhe përcakton matjet për secilin rol, vendimin pas krahasimit dhe një cikël të propozuar pilot. Validimi me përdorues mbetet te CL2-02 dhe CL2-13.",
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "CL2-16",
@@ -747,8 +747,8 @@
       "status": "progress",
       "owner": "",
       "evidence": "docs/submission/report/ChainLogic-PoC-Report-candidate.pdf; docs/submission/verification.json; docs/SOURCES.md",
-      "notes": "Raporti me 2 faqe sipas shabllonit zyrtar citon burimin d71041befe338f0d dhe provat e tij. Lidhjet për vlerësuesin dhe miratimi i korrigjimit Compellio mbeten të pakonfirmuara.",
-      "updatedAt": "2026-12-03"
+      "notes": "Raporti me 2 faqe ndjek strukturën zyrtare, citon burimin b5954e531159d52b dhe provën e tij, dhe lidh pilotin me udhëzimin publik EJA. Publikimi i burimit, lidhja e videos dhe pranueshmëria e korrigjimit Compellio mbeten të hapura.",
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "CL2-17",
@@ -783,9 +783,9 @@
       "afterSubmission": false,
       "status": "progress",
       "owner": "",
-      "evidence": "docs/submission/video/ChainLogic-candidate.mp4; docs/DEMO_SCRIPT.md; evidence/ux-iteration/blockjump-final/live/browser-checks.json",
+      "evidence": "docs/submission/video/ChainLogic-candidate.mp4; docs/DEMO_SCRIPT.md; evidence/current/competition-browser.json",
       "notes": "Videoja 117 sekonda është nga prova reale lokale në Chrome dhe mbyllet me pilotin e propozuar. Skenari në shqip është 1:55 sipas ndarjes së kohës. Qasja e vlerësuesit te videoja mbetet e pakonfirmuar.",
-      "updatedAt": "2026-12-03"
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "CL2-18",
@@ -821,9 +821,9 @@
       "afterSubmission": false,
       "status": "progress",
       "owner": "",
-      "evidence": "docs/submission/ChainLogic-source-candidate.zip; docs/submission/ChainLogic-jury-source.bundle; START_HERE.md; evidence/ux-iteration/blockjump-final/live/browser-checks.json; docs/submission/verification.json",
-      "notes": "Kandidati d71041befe338f0d u kompilua në kopjen e pastër dhe u provua me integrim lokal. ZIP-i dhe pakoja Git kanë të njëjtën pemë. Klonimi i pakos u provua lokalisht. Qasja e jurisë dhe prova nga anëtari i dytë mbeten të hapura.",
-      "updatedAt": "2026-12-03"
+      "evidence": "docs/submission/ChainLogic-source-candidate.zip; START_HERE.md; evidence/current/competition-startup.json; docs/submission/verification.json",
+      "notes": "Kandidati b5954e531159d52b u kompilua nga ZIP-i në Windows dhe Linux. Nisësi hapi këtë build në 4174 me ruajtje të veçuar. Qasja te burimi i kandidatit dhe prova nga anëtari i dytë mbeten të hapura.",
+      "updatedAt": "2026-12-07"
     },
     {
       "id": "CL2-19",

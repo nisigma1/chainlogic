@@ -1,11 +1,17 @@
 # ChainLogic — gjendja e nisjes
 
+## Checkpoint 07.12.2026 · b5954e531159d52b
+
+- Shembulli pa llogari llogariti gjurmën e skedarit PDF dhe e krahasoi me v1. Ndërrimi i bajtëve në URL-në e origjinalit dha mospërputhje. Kur kërkesa për PDF dështoi, UI raportoi se kontrolli nuk mund të kryhej.
+- Dy sesione të veçuara Chrome kaluan 16 kontrolle me Registry në 56271 dhe Anvil në 58556. CLI kontrolloi origjinalin dhe kopjen e ndryshuar me aplikacionin të ndalur. Rinisja e të dy kontejnerëve të provës ruajti bllokun fundor dhe provën e v1. [Chrome](../evidence/current/competition-browser.json) · [Rinisja](../evidence/current/competition-stack-restart.json)
+- ZIP-i u verifikua kundrejt manifestit të 92 skedarëve. Në Windows u kompilua build-i i njëjtë dhe u nis në 4174. Në Linux kaluan 117 testet nga ZIP-i i nxjerrë. Raporti ka dy faqe dhe videoja zgjat 117 sekonda. [Nisja](../evidence/current/competition-startup.json) · [Identifikimi](submission/verification.json)
+
 ## Checkpoint 03.12.2026 · d71041befe338f0d
 
 - Kopja e veçuar u kompilua me `npm.cmd ci --ignore-scripts --offline --no-audit --no-fund` dhe `npm.cmd run build`. U krahasuan 88 skedarë me manifestin. Kaluan 114 teste në Windows dhe rasti i lidhjes simbolike veçmas në Linux. [Windows](../evidence/ux-iteration/blockjump-final/backend-windows.tap) · [Linux](../evidence/ux-iteration/blockjump-final/symlink-linux.tap)
 - `uv run --offline --script tools/browser-check.py --live --pdf --video --restart-app --port 4174` kaloi 16 kontrolle me Compellio të korrigjuar në 56260 dhe Anvil në 58545. Chrome regjistroi v1 dhe v2 nga ekrani, ruajti dëftesën dhe kodin veçmas, dalloi kopjen me një bajt të ndryshuar dhe verifikoi v1 pas v2. Ndërprerjet u simuluan. CLI kontrolloi të dy skedarët përmes RPC-së pasi aplikacioni i provës u ndal. [Prova](../evidence/ux-iteration/blockjump-final/live/browser-checks.json)
 - Nisësi ekzistues hapi kandidatin në 4174 me ruajtjen sintetike të demonstrimit. Procesi, përgjigjja e shërbyer dhe të 88 gjurmët përputhen me manifestin. [Nisja](../evidence/ux-iteration/blockjump-final/active-4174.json)
-- ZIP-i dhe pakoja Git me të njëjtën pemë, raporti me dy faqe dhe videoja 117 sekonda u lidhën me kandidatin. [Verifikimi](submission/verification.json)
+- ZIP-i dhe pakoja Git me të njëjtën pemë, raporti me dy faqe dhe videoja 117 sekonda u lidhën me kandidatin. [Verifikimi historik](archive/candidate-d71041befe338f0d/verification.json)
 
 ## Checkpoint 29.11.2026 · cfa43d33ecb9b9ce
 

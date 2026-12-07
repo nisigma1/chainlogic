@@ -1,0 +1,12 @@
+{
+  "origin": "http://127.0.0.1:4174",
+  "build": "10ca01f71fb72e89035fc2c672aa72e3d6586648d2e9e0e5a2c6dab367368756",
+  "mode": "live",
+  "verifiedExtractedDirectory": true,
+  "verifiedSyntheticPDF": true,
+  "browser": {
+    "original": "match",
+    "v2AgainstV1": "mismatch",
+    "width320Fits": true
+  }
+}

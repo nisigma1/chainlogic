@@ -1,8 +1,20 @@
-# ChainLogic · v0.3.1-local.1 · 3 dhjetor 2026
+# ChainLogic · v0.3.1-local.1 · 7 dhjetor 2026
 
 Kandidati identifikohet nga manifesti SHA-256 në këtë pako.
 
 ## Kandidati aktual për BlockJump
+
+Kandidati lokal `0.3.1-local.1+b5954e531159d52b` përdor PDF reale sintetike në shembullin pa hyrje. Kopja origjinale përputhet me referencën v1. Kopja e ndryshuar dhe v2 japin mospërputhje me v1. Kur mungon skedari, shfletuesi raporton se kontrolli nuk mund të kryhet. Shembulli bën vetëm lexime.
+
+Në një mjedis të veçuar me Compellio Registry v0.0.7 të korrigjuar dhe Anvil 31337, Chrome kaloi 16 kontrolle. Operatori regjistroi PDF v1 dhe v2 nga ekrani. Auditori verifikoi v1 e refuzoi kopjen e ndryshuar. V1 mbeti e verifikueshme pas v2 dhe pas rinisjes së aplikacionit. CLI e kontrolloi v1 përmes RPC-së me aplikacionin të ndalur. Dështimet e Registry-t dhe RPC-së u simuluan me ndërmjetësit e testit. [Prova në Chrome](../evidence/current/competition-browser.json)
+
+ZIP-i u nxor dhe u kompilua nga lockfile në Windows. Nisësi hapi të njëjtin build në [4174](http://127.0.0.1:4174/) me ruajtje të veçuar. Kaluan 116 teste në Windows, me rastin e lidhjes simbolike të anashkaluar. Në Linux kaluan të 117 testet pas nxjerrjes së ZIP-it. Rinisja e dy kontejnerëve të provës ruajti bllokun fundor dhe CLI verifikoi sërish v1. [Nisja](../evidence/current/competition-startup.json) · [Linux](../evidence/current/competition-linux-tests.txt) · [Rinisja e stack-ut](../evidence/current/competition-stack-restart.json)
+
+[ZIP-i](submission/ChainLogic-source-candidate.zip) · [Raporti PDF, 2 faqe](submission/report/ChainLogic-PoC-Report-candidate.pdf) · [Videoja, 1:57](submission/video/ChainLogic-candidate.mp4) · [Identifikimi i pakos](submission/verification.json)
+
+Repo-ja publike dhe `chainlogic.vip` shërbejnë versionin e mëparshëm. Publikimi i kandidatit, lidhja e videos për jurinë dhe kanali i dorëzimit mbeten të hapura. Edhe pranueshmëria e korrigjimit të Registry-t dhe prova me një OJQ e auditor të jashtëm mbeten të pakonfirmuara.
+
+## Kandidati i 3 dhjetorit
 
 Kandidati `0.3.1-local.1+d71041befe338f0d` shpjegon në hyrje çfarë kontrollon ChainLogic. Operatori gjen raportet dhe versionet te **Dokumentet**. Auditori ndjek hapat te **Verifikimi** me dëftesën, kodin e marrë veçmas dhe skedarin për kontroll. Lidhja dhe QR-ja hapin referencën e versionit të zgjedhur brenda instalimit.
 
@@ -12,9 +24,9 @@ Pakoja lokale përfshin [ZIP-in](submission/ChainLogic-source-candidate.zip), [p
 
 Për import lokal nga dosja e projektit përdor `git clone --branch main docs/submission/ChainLogic-jury-source.bundle ChainLogic-jury`. Qasja e Compellio-s te repository dhe videoja, kanali i dorëzimit dhe pranueshmëria e korrigjimit të Registry-t mbeten të pakonfirmuara.
 
-## Instalimi në 4174
+## Instalimi i 3 dhjetorit në 4174
 
-[ChainLogic](http://127.0.0.1:4174/) shërben kandidatin aktual. U krahasuan 88 skedarët e instalimit me manifestin dhe pesë asetet me përgjigjen HTTP. Identifikuesi i build-it përputhet me provën në Chrome. Prova përdori SQLite të përkohshme dhe dy sesione të veçuara. Instalimi demonstrues ruan të dhënat e tij ekzistuese. [Prova e nisjes](../evidence/ux-iteration/blockjump-final/active-4174.json)
+[ChainLogic](http://127.0.0.1:4174/) shërbeu kandidatin e 3 dhjetorit gjatë kësaj prove. U krahasuan 88 skedarët e instalimit me manifestin dhe pesë asetet me përgjigjen HTTP. Identifikuesi i build-it përputhej me provën në Chrome. Prova përdori SQLite të përkohshme dhe dy sesione të veçuara. [Prova historike e nisjes](../evidence/ux-iteration/blockjump-final/active-4174.json)
 
 Për ta rihapur në këtë kompjuter, përdor `npm.cmd run start:live-local` nga `C:/Users/Nisigma/AppData/Local/Temp/chainlogic-competition-29nov/candidate` me `PORT=4174`, `CHAINLOGIC_REGISTRY_PORT=56260` dhe `CHAINLOGIC_RPC_PORT=58545`. Llogaritë sintetike të instalimit ruhen te `.local/compellio-app/demo-accounts.txt` brenda asaj dosjeje. Për instalim të ri përdor `Start-ChainLogic.cmd` nga ZIP-i i nxjerrë. [Udhëzimet](../README.md)
 

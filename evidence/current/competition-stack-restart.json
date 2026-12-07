@@ -1,0 +1,8 @@
+{
+  "registryPort": 56271,
+  "rpcPort": 58556,
+  "chainTipBefore": "0xa30400b257b4aa52c8747d2b17391034d5b5650094ecfab8fa91180f57285e8f",
+  "chainTipAfter": "0xa30400b257b4aa52c8747d2b17391034d5b5650094ecfab8fa91180f57285e8f",
+  "retainedV1Cli": "verified",
+  "scope": "Restarted the two isolated Docker services with their volumes on the same host"
+}

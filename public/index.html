@@ -45,19 +45,24 @@
   <form id="shembull" class="sample-card" aria-labelledby="sampleHeading" tabindex="-1">
    <div class="sample-heading">
     <span class="document-icon" aria-hidden="true"></span>
-    <div><h2 id="sampleHeading">Provo një verifikim</h2><p class="small muted">Shembull me të dhëna testuese</p></div>
+    <div><h2 id="sampleHeading">A përputhet kopja?</h2><p class="small muted">Provo me një raport sintetik, pa llogari.</p></div>
    </div>
    <dl class="sample-reference">
-    <div><dt>Raporti i regjistruar</dt><dd>raporti.pdf <span class="receipt-version">v1</span></dd></div>
-    <div class="sample-reference-amount"><dt>Shuma</dt><dd>100 €</dd></div>
+    <div><dt>Referenca e ruajtur</dt><dd>raporti.pdf <span class="receipt-version">v1</span></dd></div>
+    <div class="sample-reference-latest"><dt>Raporti i fundit</dt><dd>v2</dd></div>
    </dl>
    <fieldset class="sample-choices">
     <legend>Cilën kopje do të kontrollosh?</legend>
     <label><input type="radio" name="copy" value="original" checked> <span>Origjinali <small>100 €</small></span></label>
     <label><input type="radio" name="copy" value="changed"> <span>Kopja e ndryshuar <small>900 €</small></span></label>
+    <label><input type="radio" name="copy" value="updated"> <span>Raporti i ri v2 <small>120 €</small></span></label>
    </fieldset>
    <button class="primary full" type="submit">Kontrollo kopjen</button>
    <p id="sampleResult" class="sample-result" role="status" aria-atomic="true" hidden></p>
+   <div class="sample-footer">
+    <a id="sampleDownload" href="/examples/raporti-v1.pdf" download="raporti.pdf">Shkarko kopjen e zgjedhur</a>
+    <p class="small muted">Shembulli krahason skedarët në shfletues. Verifikimi në projekt kontrollon edhe provën Compellio.</p>
+   </div>
   </form>
  </section>
  <div class="landing-access">

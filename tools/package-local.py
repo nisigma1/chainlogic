@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PATTERNS = (
-    "README.md", "START_HERE.md", "AGENTS.md", ".env.example", ".gitignore",
+    "README.md", "START_HERE.md", "AGENTS.md", ".env.example", ".gitignore", ".github/workflows/ci.yml",
     "package.json", "package-lock.json", "tsconfig.json", "Start-ChainLogic.cmd",
     "start-chainlogic.sh", "src/*.ts", "dist/*.js", "dist/*.map", "dist/*.d.ts",
     "vendor/*.js", "vendor/*.ts", "vendor/LICENSE*", "public/*.html", "public/*.css",

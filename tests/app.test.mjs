@@ -271,8 +271,19 @@ test('HTTP: session expiry and duplicate cookies fail closed',async t=>{
 });
 test('HTTP: metadata/static leakage and host rebinding rejected',async t=>{
  const f=await fixture(t,true);
- for(const p of ['/.env','/.local/demo/chainlogic.sqlite','/src/store.ts','/docs/EXECUTION.md'])assert.equal((await fetch(f.origin+p)).status,404);
+ for(const p of ['/.env','/.local/demo/chainlogic.sqlite','/src/store.ts','/docs/EXECUTION.md','/fixtures/raporti-v1.pdf','/examples/Invoice.pdf'])assert.equal((await fetch(f.origin+p)).status,404);
  const status=await new Promise((resolve,reject)=>{const req=httpRequest(f.origin+'/api/health',{headers:{host:'evil.test'}},res=>{res.resume();resolve(res.statusCode);});req.on('error',reject);req.end();});assert.equal(status,403);
+});
+test('HTTP: the sample serves only the synthetic PDFs with the same download name',async t=>{
+ const f=await fixture(t,true);
+ for(const filename of ['raporti-v1.pdf','raporti-ndryshuar.pdf','raporti-v2.pdf']){
+  const response=await fetch(f.origin+'/examples/'+filename);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-type'),'application/pdf');
+  assert.equal(response.headers.get('content-disposition'),'attachment; filename="raporti.pdf"');
+  const expected=await readFile(new URL('../fixtures/'+filename,import.meta.url));
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()),expected);
+ }
 });
 test('HTTP: security headers and safe attachment disposition present',async t=>{
  const f=await fixture(t,true);const r=await fetch(f.origin+'/api/health');

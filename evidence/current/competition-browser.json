@@ -1,0 +1,71 @@
+{
+  "mode": "live",
+  "scope": "full browser rehearsal",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": true,
+  "checks": [
+    "Operator signed in, opened Register document, chose the file, confirmed v1, copied the fingerprint and downloaded the receipt in Chrome",
+    "Separate auditor session hid registration and verified the original using the separately copied fingerprint; one changed byte was refused",
+    "The keyboard opens another file picker with the current verdict visible. Choosing a file clears the verdict and focuses Verify.",
+    "After reopening the operator dialog and selecting v1, its original file, receipt and fingerprint were unchanged after v2",
+    "Operator registered v2 from the screen; the auditor still verified v1 with the original fingerprint",
+    "A tab still showing v1 opens a v3 draft both directly from the list and from the fetched history after v2 is registered.",
+    "The same QR reference to v1 remained valid after v2, required login and a separately trusted receipt, refused v2's receipt, and flagged a changed file under the same name and URL.",
+    "The authorized title and v1 were shown before comparison. A partial code displayed a format error. A missing or wrong code, a substituted receipt and invalid JSON blocked verification. Changing the file cleared the verdict.",
+    "Auditor write and anonymous export denied",
+    "Proof failures report unavailability. The retry succeeds after the service returns.",
+    "Auditor workspace fits at 390 and 320 px and focuses its verdict; operator delivery fits at 320 px",
+    "Operator can open the next version directly from history, distinguish identical titles and filenames, recover after a list request failure, and use the list at 320 px",
+    "The operator registered PDF, PNG, JPG, JPEG, TXT, CSV and JSON from the interface",
+    "A double click produced one registration; a lost browser reply recovered the same receipt read-only after reload",
+    "New app process retained the same authenticated v1 reference",
+    "With the app stopped, CLI verified the original and refused the changed file through RPC using the browser's retained reference."
+  ],
+  "browserErrors": [],
+  "sceneSeconds": [
+    {
+      "step": "Register and hand over v1",
+      "seconds": 6.28
+    },
+    {
+      "step": "Verify the received report",
+      "seconds": 1.18
+    },
+    {
+      "step": "Change one byte under the same filename",
+      "seconds": 0.54
+    },
+    {
+      "step": "Register v2 from the same screen",
+      "seconds": 1.22
+    },
+    {
+      "step": "Retrieve the original handover",
+      "seconds": 1.01
+    },
+    {
+      "step": "Verify v1 after registering v2",
+      "seconds": 0.56
+    },
+    {
+      "step": "An unavailable proof stays unavailable",
+      "seconds": 0.56
+    }
+  ],
+  "startedAt": "2026-12-07T03:16:38.606478+00:00",
+  "node": "v24.13.1",
+  "origin": "http://127.0.0.1:61764",
+  "documentFormat": "pdf",
+  "browser": "158.0.8127.108",
+  "applicationBuild": "10ca01f71fb72e89035fc2c672aa72e3d6586648d2e9e0e5a2c6dab367368756",
+  "publicExample": {
+    "original": "P\u00ebrputhet",
+    "changed": "Nuk p\u00ebrputhet",
+    "v2AgainstV1": "Nuk p\u00ebrputhet",
+    "changedBytesAtOriginalUrl": "Nuk p\u00ebrputhet",
+    "networkFailure": "Nuk mund t\u00eb kontrollohet",
+    "writes": 0
+  },
+  "logoSha256": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6",
+  "videoSha256": "5d36928211a96b2a65492647cc529e43613b0fc0fd0fe218a85d01ce1641fc39"
+}

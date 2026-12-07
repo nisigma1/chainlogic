@@ -102,8 +102,32 @@ def run(live, video, out, restart_app, registration_only, pdf, port):
                     expect(result).to_be_hidden()
                     sample_button.click()
                     expect(result.locator("strong")).to_have_text("Nuk përputhet")
+                    sample.get_by_role("radio", name="Raporti i ri v2 120 €").check()
+                    expect(sample.get_by_role("link", name="Shkarko kopjen e zgjedhur")).to_have_attribute(
+                        "href", "/examples/raporti-v2.pdf"
+                    )
+                    sample_button.click()
+                    expect(result.locator("strong")).to_have_text("Nuk përputhet")
+                    expect(result).to_contain_text("Dëftesa v1")
+                    sample.get_by_role("radio", name="Origjinali 100 €").check()
+                    page.route("**/examples/raporti-v1.pdf", lambda route: route.fulfill(
+                        status=200, content_type="application/pdf", body=(ROOT/"fixtures/raporti-ndryshuar.pdf").read_bytes()
+                    ))
+                    sample_button.click()
+                    expect(result.locator("strong")).to_have_text("Nuk përputhet")
+                    page.unroute("**/examples/raporti-v1.pdf")
+                    page.route("**/examples/raporti-v1.pdf", lambda route: route.abort())
+                    sample_button.click()
+                    expect(result.locator("strong")).to_have_text("Nuk mund të kontrollohet")
+                    page.unroute("**/examples/raporti-v1.pdf")
+                    sample_button.click()
+                    expect(result.locator("strong")).to_have_text("Përputhet")
                     assert not sample_writes
-                    report["publicExample"] = {"original": "Përputhet", "changed": "Nuk përputhet", "writes": 0}
+                    report["publicExample"] = {
+                        "original": "Përputhet", "changed": "Nuk përputhet", "v2AgainstV1": "Nuk përputhet",
+                        "changedBytesAtOriginalUrl": "Nuk përputhet", "networkFailure": "Nuk mund të kontrollohet",
+                        "writes": 0,
+                    }
                     page.remove_listener("request", sample_request)
                     page.screenshot(path=str(output/"login.png"),full_page=True)
                     page.set_viewport_size({"width":320,"height":740})

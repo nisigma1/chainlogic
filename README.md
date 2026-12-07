@@ -8,6 +8,8 @@ ChainLogic ndihmon financuesin të kontrollojë nëse kopja e raportit përputhe
 
 [Provo shembullin pa llogari](https://chainlogic.vip/#shembull) · [Hyrja në aplikacion](https://chainlogic.vip/#hyrje) · [Demonstrimi me dy role](#demonstrimi-me-dy-role) · [Rezultatet në GitHub](https://github.com/nisigma1/chainlogic/actions/workflows/ci.yml?query=branch%3Amain) · [Provat e integrimit dhe kufizimet](docs/RELEASE_STATUS.md)
 
+Kandidati lokal `0.3.1-local.1+b5954e531159d52b` krahason PDF-në që zgjedh vizitori me gjurmën e v1 nga dëftesa sintetike e ruajtur. Shfletuesi e bën krahasimin pa llogari. Në projekt, auditori verifikon dëftesën, kodin dhe provën Compellio. [Prova e këtij kandidati](evidence/current/competition-browser.json)
+
 ## Struktura e kodit
 
 | Dosja | Çfarë gjen aty |

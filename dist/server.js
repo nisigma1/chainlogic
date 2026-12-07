@@ -9,9 +9,15 @@ const TTL = 2 * 60 * 60 * 1000;
 const SESSION_COOKIE = 'chainlogic_session';
 const PUBLIC = fileURLToPath(new URL('../public/', import.meta.url));
 const VERSION_LINK = /^\/r\/([a-f0-9-]{36})\/([1-9][0-9]{0,8})$/;
+const SAMPLE_REPORTS = new Map([
+    ['/examples/raporti-v1.pdf', new URL('../fixtures/raporti-v1.pdf', import.meta.url)],
+    ['/examples/raporti-ndryshuar.pdf', new URL('../fixtures/raporti-ndryshuar.pdf', import.meta.url)],
+    ['/examples/raporti-v2.pdf', new URL('../fixtures/raporti-v2.pdf', import.meta.url)],
+]);
 export function localBuildId() {
     const files = ['core', 'http', 'main', 'registry', 'rpc', 'server', 'service', 'store', 'verify'].map(name => new URL(name + '.js', import.meta.url));
     files.push(...['app.js', 'index.html', 'styles.css', 'chainlogic-logo.png', 'vendor/qrcode.js'].map(name => new URL('../public/' + name, import.meta.url)));
+    files.push(...SAMPLE_REPORTS.values());
     return sha256(files.map(path => sha256(readFileSync(path))).join('\n'));
 }
 const json = (res, status, value) => { res.writeHead(status, { 'content-type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(value)); };
@@ -170,6 +176,13 @@ export function createApp(store, backend, localAnvil = false, publicOrigin) {
         if (method === 'GET' && ['/app.js', '/styles.css', '/vendor/qrcode.js'].includes(path)) {
             res.setHeader('content-type', path.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8');
             res.end(await readFile(PUBLIC + path.slice(1)));
+            return;
+        }
+        const sample = SAMPLE_REPORTS.get(path);
+        if (method === 'GET' && sample) {
+            const bytes = await readFile(sample);
+            res.writeHead(200, { 'content-type': 'application/pdf', 'content-disposition': 'attachment; filename="raporti.pdf"' });
+            res.end(bytes);
             return;
         }
         if (path === '/api/health' && method === 'GET') {

@@ -14,4 +14,4 @@ Për këtë rrjedhë mjaftojnë dëftesa dhe kodi i marrë veçmas. Nëse juria 
 
 Videoja ka titra në anglisht dhe përdor Compellio v0.0.7 me korrigjim lokal, Anvil 31337 dhe dokumente sintetike. Pritjet në ekran janë shkurtuar.
 
-[Videoja](submission/video/ChainLogic-candidate.mp4) · [Prova në shfletues](../evidence/ux-iteration/blockjump-final/live/browser-checks.json) · [Nisja](../README.md) · [Plani i adoptimit](ADOPTION.md)
+[Videoja](submission/video/ChainLogic-candidate.mp4) · [Prova në shfletues](../evidence/current/competition-browser.json) · [Nisja](../README.md) · [Plani i adoptimit](ADOPTION.md)

@@ -1,12 +1,12 @@
 # ChainLogic
 
-ChainLogic kontrollon nëse raporti që mban financuesi përputhet me versionin që OJQ-ja i referoi gjatë dorëzimit. [Manifesti i burimit](evidence/current/candidate-source-manifest.json) dhe [prova në Chrome](evidence/ux-iteration/blockjump-final/live/browser-checks.json) gjenden edhe në repository-n e kandidatit.
+ChainLogic kontrollon nëse raporti që mban financuesi përputhet me versionin që OJQ-ja i referoi gjatë dorëzimit. [Manifesti i burimit](evidence/current/candidate-source-manifest.json) dhe [prova në Chrome](evidence/current/competition-browser.json) identifikojnë kodin e provuar.
 
-Kandidati i pakos është `0.3.1-local.1+d71041befe338f0d`. Prova me operatorin dhe auditorin u krye në 4174 me të dhëna sintetike. Në të njëjtën portë punon instalimi demonstrues me të njëjtin build. [Gjendja aktuale](docs/RELEASE_STATUS.md)
+Kandidati i pakos është `0.3.1-local.1+b5954e531159d52b`. Operatori dhe auditori u provuan me të dhëna sintetike në një instalim të veçuar. [Gjendja aktuale](docs/RELEASE_STATUS.md)
 
 ## Hap dhe demonstro
 
-Në Windows, kliko dy herë **Start-ChainLogic.cmd** në dosjen e nxjerrë nga ZIP-i. Nisësi kontrollon Docker Desktop dhe hap [ChainLogic](http://127.0.0.1:4174/) pasi verifikon kandidatin. Për të rihapur demonstrimin ekzistues në kompjuterin e ekipit, shih dosjen dhe portat te [nisja e kandidatit](docs/RELEASE_STATUS.md#instalimi-në-4174). Për instalimin e parë duhen Node.js 22.16+, Python 3 dhe Docker Desktop me kontejnerë Linux e Compose. ZIP-i përmban aplikacionin e kompiluar.
+Në Windows, kliko dy herë **Start-ChainLogic.cmd** në dosjen e nxjerrë nga ZIP-i. Nisësi kontrollon Docker Desktop dhe hap [ChainLogic](http://127.0.0.1:4174/) pasi verifikon kandidatin. Nëse 4174 përdoret nga një instalim tjetër, shih [nisjen e izoluar](README.md#pas-rinisjes-së-kompjuterit). Për instalimin e parë duhen Node.js 22.16+, Python 3 dhe Docker Desktop me kontejnerë Linux e Compose. ZIP-i përmban aplikacionin e kompiluar.
 
 Përdor `operator@chainlogic.test` dhe `auditor@chainlogic.test` në sesione të veçuara. Fjalëkalimet sintetike ruhen në `.local/compellio-app/demo-accounts.txt` brenda instalimit. Për ta ndalur aplikacionin shtyp Ctrl+C në dritaren që e nisi. [README](README.md) shpjegon ndaljen e veçantë të kontejnerëve duke ruajtur volumet.
 
@@ -20,6 +20,6 @@ Për shpjegimin: “OJQ-ja e regjistron raportin dhe financuesi ruan dëftesën.
 
 ## Merreni kodin për punë
 
-Përdor [ZIP-in kandidat](docs/submission/ChainLogic-source-candidate.zip) si pikënisje në një dosje pune. [Pakoja Git](docs/submission/ChainLogic-jury-source.bundle) ruan të njëjtin burim me commit-in gati për import në repository-n e miratuar. Burimi i serverit është te `src/` dhe ndërfaqja te `public/`. Për nisje dhe kompilim ndiq [README](README.md). [Gjurmët e pakos](docs/submission/verification.json) identifikojnë versionin e provuar.
+Përdor [ZIP-in kandidat](docs/submission/ChainLogic-source-candidate.zip) si pikënisje në një dosje pune. Burimi i serverit është te `src/` dhe ndërfaqja te `public/`. Për nisje dhe kompilim ndiq [README](README.md). [Gjurmët e pakos](docs/submission/verification.json) identifikojnë versionin e provuar.
 
 [Raporti PDF](docs/submission/report/ChainLogic-PoC-Report-candidate.pdf) · [Statusi i dorëzimit](docs/RELEASE_STATUS.md) · [Roadmap-i](docs/buildmap/chainlogic-plan-v2.json)

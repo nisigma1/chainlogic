@@ -621,23 +621,52 @@ $('togglePassword').addEventListener('click',()=>{
 
 const sampleForm=$('shembull');
 const sampleResult=$('sampleResult');
+const samplePaths={
+ original:'/examples/raporti-v1.pdf',
+ changed:'/examples/raporti-ndryshuar.pdf',
+ updated:'/examples/raporti-v2.pdf',
+};
+// File digest from the retained v1 receipt in evidence/ux-iteration/blockjump-final/live/.
+const sampleReferenceHash='4d1449e4c31a43835a679c94b526189f50183e7a6dffbdc7e8cbbe1102c734ed';
+const sampleButton=sampleForm.querySelector('button[type="submit"]');
+let sampleRequest;
 sampleForm.addEventListener('change',()=>{
+ sampleRequest?.abort();
+ sampleButton.disabled=false;
  sampleResult.hidden=true;
  sampleResult.replaceChildren();
+ $('sampleDownload').href=samplePaths[new FormData(sampleForm).get('copy')];
 });
-sampleForm.addEventListener('submit',event=>{
+sampleForm.addEventListener('submit',async event=>{
  event.preventDefault();
  const selection=new FormData(sampleForm).get('copy');
- const registered='Raporti i OJQ-së\nShuma: 100 EUR\n';
- const copy=selection==='original'?registered:registered.replace('100 EUR','900 EUR');
- const matches=copy===registered;
- sampleResult.dataset.match=String(matches);
- const title=node('strong',matches?'Përputhet':'Nuk përputhet');
- const description=node('span',matches
-  ?'Kopja përputhet me raportin e regjistruar si v1.'
-  :'Shuma ka ndryshuar në 900 €, edhe pse emri mbetet raporti.pdf.');
+ const request=new AbortController();
+ sampleRequest=request;
+ sampleButton.disabled=true;
+ sampleResult.dataset.status='pending';
  sampleResult.hidden=false;
- sampleResult.replaceChildren(title,description);
+ sampleResult.textContent='Po kontrollohet kopja…';
+ try{
+  const response=await fetch(samplePaths[selection],{credentials:'omit',redirect:'error',signal:request.signal});
+  if(!response.ok||response.headers.get('content-type')!=='application/pdf')throw new Error('sample_unavailable');
+  const digest=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+  if(request.signal.aborted)return;
+  const hash=Array.from(new Uint8Array(digest),byte=>byte.toString(16).padStart(2,'0')).join('');
+  const matches=hash===sampleReferenceHash;
+  sampleResult.dataset.status=matches?'match':'mismatch';
+  const title=matches?'Përputhet':'Nuk përputhet';
+  let description='Skedari përputhet me v1. Dëftesa mbetet e përdorshme edhe pasi publikohet v2.';
+  if(!matches)description=selection==='updated'
+   ?'V2 është një version tjetër. Dëftesa v1 vazhdon të kontrollojë vetëm raportin v1.'
+   :'Skedari ndryshon nga v1, edhe pse të dyja kopjet quhen raporti.pdf.';
+  sampleResult.replaceChildren(node('strong',title),node('span',description));
+ }catch{
+  if(request.signal.aborted)return;
+  sampleResult.dataset.status='unavailable';
+  sampleResult.replaceChildren(node('strong','Nuk mund të kontrollohet'),node('span','Kopja nuk u lexua. Provo përsëri.'));
+ }finally{
+  if(sampleRequest===request)sampleButton.disabled=false;
+ }
 });
 
 $('loginForm').addEventListener('submit',async e=>{
