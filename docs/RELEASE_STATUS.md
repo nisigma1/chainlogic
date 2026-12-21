@@ -14,7 +14,7 @@ ZIP-i u nxor dhe u kompilua nga lockfile në Windows. Nisësi hapi të njëjtin 
 
 Burimi i kandidatit është publik te commit-i `fe07d8a` në `main`. GitHub Actions e kaloi verifikimin në Linux dhe Windows për atë commit. [Burimi i kandidatit](https://github.com/nisigma1/chainlogic/tree/fe07d8a0e9d858b8278d32897db1648189e8027b) · [Kontrollet në GitHub](https://github.com/nisigma1/chainlogic/actions/runs/47742926234)
 
-Faqja [chainlogic.vip](https://chainlogic.vip/) shërben build-in e kandidatit `10ca01f71fb72e89035fc2c672aa72e3d6586648d2e9e0e5a2c6dab367368756` përmes tunelit Cloudflare. Gjatë kontrollit të fundit Docker Desktop nuk mundi të niste motorin WSL, me gabimin `WSL_E_USER_NOT_FOUND`. Ndërfaqja përgjigjet, ndërsa regjistrimi dhe kontrolli i provës varen nga rikthimi i Registry-t dhe Anvil-it. Lidhja e videos për jurinë, kanali i dorëzimit, pranueshmëria e korrigjimit të Registry-t dhe prova me një OJQ e auditor të jashtëm mbeten të hapura.
+Faqja [chainlogic.vip](https://chainlogic.vip/) shërben build-in e kandidatit `10ca01f71fb72e89035fc2c672aa72e3d6586648d2e9e0e5a2c6dab367368756` përmes tunelit Cloudflare. Pas gabimit `WSL_E_USER_NOT_FOUND`, u ruajtën të dy disqet virtuale të Docker-it me kontroll SHA-256 dhe u rikrijua distribucioni i nisjes. Motori Linux u rikthye me volumet ekzistuese. Registry dhe Anvil përgjigjen në të dy mjediset, ndërsa prova e fokusuar lokale kaloi gjashtë kontrolle në Chrome, përfshirë regjistrimin v1/v2 dhe verifikimin e origjinalit e kopjes së ndryshuar. [Prova pas riparimit](../evidence/current/docker-recovery-browser.json). Lidhja e videos për jurinë, kanali i dorëzimit, pranueshmëria e korrigjimit të Registry-t dhe prova me një OJQ e auditor të jashtëm mbeten të hapura.
 
 ## Kandidati i 3 dhjetorit
 

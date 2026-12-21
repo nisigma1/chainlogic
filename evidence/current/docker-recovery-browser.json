@@ -1,0 +1,56 @@
+{
+  "mode": "live",
+  "scope": "browser registration and handover",
+  "proof": "Compellio v0.0.7 with local patch / Anvil 31337",
+  "complete": true,
+  "checks": [
+    "Operator signed in, opened Register document, chose the file, confirmed v1, copied the fingerprint and downloaded the receipt in Chrome",
+    "Separate auditor session hid registration and verified the original using the separately copied fingerprint; one changed byte was refused",
+    "The keyboard opens another file picker with the current verdict visible. Choosing a file clears the verdict and focuses Verify.",
+    "After reopening the operator dialog and selecting v1, its original file, receipt and fingerprint were unchanged after v2",
+    "Operator registered v2 from the screen; the auditor still verified v1 with the original fingerprint",
+    "A tab still showing v1 opens a v3 draft both directly from the list and from the fetched history after v2 is registered."
+  ],
+  "browserErrors": [],
+  "sceneSeconds": [
+    {
+      "step": "Register and hand over v1",
+      "seconds": 8.67
+    },
+    {
+      "step": "Verify the received report",
+      "seconds": 0.98
+    },
+    {
+      "step": "Change one byte under the same filename",
+      "seconds": 0.5
+    },
+    {
+      "step": "Register v2 from the same screen",
+      "seconds": 5.57
+    },
+    {
+      "step": "Retrieve the original handover",
+      "seconds": 10.04
+    },
+    {
+      "step": "Verify v1 after registering v2",
+      "seconds": 0.19
+    }
+  ],
+  "startedAt": "2026-12-21T19:48:36.215672+00:00",
+  "node": "v24.13.1",
+  "origin": "http://127.0.0.1:55485",
+  "documentFormat": "pdf",
+  "browser": "159.0.8154.108",
+  "applicationBuild": "10ca01f71fb72e89035fc2c672aa72e3d6586648d2e9e0e5a2c6dab367368756",
+  "publicExample": {
+    "original": "P\u00ebrputhet",
+    "changed": "Nuk p\u00ebrputhet",
+    "v2AgainstV1": "Nuk p\u00ebrputhet",
+    "changedBytesAtOriginalUrl": "Nuk p\u00ebrputhet",
+    "networkFailure": "Nuk mund t\u00eb kontrollohet",
+    "writes": 0
+  },
+  "logoSha256": "f558afd408928c1b4176150b34cf7d119eb6f2b831d55200eb59fdefba5d2cd6"
+}
